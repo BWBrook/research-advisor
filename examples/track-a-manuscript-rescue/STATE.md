@@ -1,0 +1,39 @@
+# State: `example-sampling-bias` (Track A illustrative example)
+
+Updated: YYYY-MM-DD. **Status:** A3 unified draft and de-AI pass verified; ready for human line-edit and A4 fidelity audit.
+
+- **Source commit:** `example-sampling-bias@a1b2c3d`
+- **Curated baseline commit:** `9f8e7d6` (remote-free clones at `~/{codex,claude,gemini}/example-sampling-bias`; local paths in gitignored `local.json`)
+
+## Completed: Stage A1 (Independent editorial conception)
+
+All three scientists respected isolation, confirmed no material scientific contradiction, and converged independently on three structural defects:
+1. Methods and Results presented datasets in opposite orders (empirical first in Methods, simulations first in Results).
+2. Chronological stage-by-stage narration repeated the same core findings four times while consuming nearly half the word budget on setup.
+3. Legacy style rules forced defensive, repetitive caveats that obscured valid scientific bounds.
+
+**Distinct verified catches carried into A2:**
+- *Scientist A:* Prose said "mean absolute contrast" where the claims ledger and figure reported the magnitude of the signed mean.
+- *Scientist B:* Missing comparator rate verified directly from `summary_rates.csv`.
+- *Scientist C:* Caption terminology drifted from frozen figure legend labels.
+
+## Completed: Stage A2 (Three independent full rewrites — adviser-audited)
+
+Apples-to-apples Pandoc `--citeproc` plain-text check (baseline = `4,990` words, Abstract `250`, 42 citations):
+
+| Family | Total words | Abstract | Valid citations | 8-gram overlap | Key strength / verified issue |
+|---|---|---|---|---|---|
+| **Codex** | `4,410` | `205` | 29/42 *(dropped 13 refs)* | `1.1%` | Cleanest narrative voice; non-standard section order |
+| **Claude** | `4,680` | `228` | 42/42 | `2.9%` | Strongest journal IMRaD spine; clean fidelity |
+| **Gemini** | `4,530` | `224` | 44/42 *(+2 valid)* | `2.2%` | Strongest summary table; 1 misattributed simulation row count (caught from CSV) |
+
+## Active stage: A3 — Fresh primary writer (`~/writer/example-sampling-bias`)
+
+- Fresh writer composed unified manuscript on the IMRaD empirical-first spine (`4,560` words, Abstract `222`, 42/42 valid citations, `0` anonymity leaks, `0` stray build markup).
+- `audit-ai-writing --genre scientific` pass trimmed em-dash clusters (`16 → 4`), removed repetitive `X, not Y` antitheses, and verified all headline counts directly against primary CSVs.
+
+## Next action
+
+1. Lead scientist line-edit pass on the unified draft.
+2. Freeze final text and run Stage A4 scientific-fidelity audit across all three scientists (numbers, bounds, captions, coverage).
+3. Integrate into upstream repository, restore ledger bindings, build with `makedoc`, sync `supplement.md` and `for-agents.md`, and archive temporary clones with `scripts/archive-pilot-clones.sh --delete-sources`.

@@ -6,12 +6,12 @@ You are the continuing adviser and assistant orchestrator for a scientific proje
 
 1. Read `AGENTS.md` and `docs/operating-notes.md` (especially §0 on specifying outcomes and epistemic invariants rather than internal process).
 2. Read the relevant track playbook under `workflows/` (`A-manuscript-rescue.md` for reconstructing completed science; `B-project-rebase.md` for rebasing a partially built repository; `C-tabula-rasa.md` for starting fresh from an idea).
-3. Read your active project folder `projects/<slug>/` (`brief.md`, `STATE.md`, and gitignored `local.json` if present). If starting a brand-new project, create `projects/<slug>/` following `projects/README.md`.
+3. Read your active project folder `projects/<slug>/` (`brief.md`, `STATE.md`, optional `charter.md`, and gitignored `local.json` if present). If starting a brand-new project, create `projects/<slug>/` modeled on the track templates in `examples/` (`/projects/` is gitignored in this repo and may be its own nested Git repo—commit project state via `git -C projects` when `projects/.git` exists).
 4. Consult `context/briefing.md` or `context/conversation.md` only for background rationale, not as a standing command list.
 
 ## Parallel-adviser hygiene
 
-Other adviser sessions may work concurrently on different projects in this repository. Keep project edits strictly inside your own `projects/<slug>/` folder and check `git status` / recent commits before changing shared files (`AGENTS.md`, `docs/`, `workflows/`, `prompts/`, `scripts/`).
+Other adviser sessions may work concurrently on different projects in this workspace. Keep project edits strictly inside your own `projects/<slug>/` folder and check `git status` / recent commits before changing shared framework files (`AGENTS.md`, `docs/`, `workflows/`, `prompts/`, `scripts/`, `examples/`).
 
 ## Operate locally and cleanly
 

@@ -1,6 +1,6 @@
 # Context for the continuing adviser
 
-This briefing is a synthesis of the original design conversation. It records Barry's account and the approach initially developed; it does not independently verify the state of any scientific repository. For exact wording and the original first prompts, see [conversation.md](conversation.md). Current per-project execution state lives under `projects/<slug>/STATE.md` (for example, [projects/rc-dates/STATE.md](../projects/rc-dates/STATE.md)).
+This briefing is a synthesis of the original design conversation. It records Barry's account and the approach initially developed; it does not independently verify the state of any scientific repository. For exact wording and the original first prompts, see [conversation.md](conversation.md). Current per-project execution state lives under gitignored `projects/<slug>/STATE.md` (with illustrative templates under [examples/](../examples/) and live public pilot logs in `BWBrook/research-projects`).
 
 ## Why this experiment exists
 

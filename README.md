@@ -36,15 +36,31 @@ A lightweight harness for completing scientific research and manuscript reconstr
 - [workflows/](workflows/): project-agnostic playbooks (`A-manuscript-rescue.md`, `B-project-rebase.md`, `C-tabula-rasa.md`, `D-game-dev.md`).
 - [prompts/](prompts/): reusable assignment templates (`adviser-start.md`, `A1–A3`, `B1-project-rebase.md`, `C1-tabula-rasa-conception.md`, `BC2-execution.md`, `BC3-cross-critique.md`, `D1–D3`, `distillation.md`). Adapt each stage to actual outputs rather than running a rigid script.
 - [scripts/](scripts/): isolated clone builder ([build-isolated-clones.sh](scripts/build-isolated-clones.sh), supporting `--workflow A|B|C|D` and optional hardlinked/cloned read-only `--resources-dir`), primary-writer workspace stager ([stage-writer-workspace.sh](scripts/stage-writer-workspace.sh) for `~/writer/<slug>` with read-only `grist/`), and post-pilot compact archiver/cleaner ([archive-pilot-clones.sh](scripts/archive-pilot-clones.sh)).
-- [projects/](projects/): self-contained per-project folders (`STATE.md`, `brief.md`, plus gitignored `local.json` and `work/`). See [`projects/rc-dates/`](projects/rc-dates/) (Track A pilot), [`projects/openpva/`](projects/openpva/) (Track B pilot), and [`projects/lantern/`](projects/lantern/) (Track D pilot).
+- [examples/](examples/): four trimmed, illustrative project-folder templates (Tracks A–D) showing `brief.md`, `charter.md`, and `STATE.md` without cluttering the framework with live logs.
+- `projects/` *(gitignored)*: live per-project folders (`STATE.md`, `brief.md`, optional `charter.md`, plus local `local.json` and `work/`). Keep `projects/` local on a single machine, or clone your own separate project-state repository directly at `projects/` for multi-machine sync.
 - [context/](context/): origin rationale ([briefing.md](context/briefing.md)) and discussion archive ([conversation.md](context/conversation.md)).
 
 ## Getting started on a new project
 
-1. **In this hub (or via GitHub's *Use this template* button):** create `projects/<slug>/` with `brief.md`, `STATE.md`, and an ignored `local.json` copied from [local.example.json](local.example.json). See [projects/README.md](projects/README.md).
+1. **Set up `projects/` (gitignored here so live state never pollutes the framework):**
+   - *Single machine:* create `projects/<slug>/` modeled on the matching track under [examples/](examples/), with `brief.md`, `STATE.md`, and a local `local.json` copied from [local.example.json](local.example.json).
+   - *Multi-machine sync (recommended for running advisers across multiple hosts):* keep your project logs in your own standalone Git repository (with `*/local.json` and `*/work/` in its `.gitignore`) and clone it directly at `projects/`:
+     ```bash
+     # Fresh checkout (no local projects/ directory yet):
+     git clone git@github.com:<you>/<your-projects-repo>.git projects
+
+     # Existing checkout with local projects/*/local.json or projects/*/work/:
+     git -C projects init -b main
+     git -C projects remote add origin git@github.com:<you>/<your-projects-repo>.git
+     git -C projects fetch origin
+     git -C projects checkout -B main --track origin/main
+     ```
+     Every adviser session keeps one workspace root (`research-advisor`), all `projects/<slug>/...` paths stay unchanged, framework commits run from `.` (`git`), and project-state commits run inside `projects/` (`git -C projects`).
 2. **Start your continuing adviser session** in this directory and say:
    > Read `AGENTS.md`, `docs/operating-notes.md`, the relevant track playbook under `workflows/`, and `prompts/adviser-start.md`, then begin as my continuing adviser for `projects/<slug>`.
 3. Multiple advisers (for example, one on a Track A manuscript rescue and another on a parallel Track B rebase or Track C tabula-rasa project) can work concurrently in separate `projects/<slug>/` folders without colliding.
+
+> **Worked public pilots:** Barry W. Brook's live and archived project logs using this framework (`rc-dates`, `openpva`, `openpva-2.1`, `lantern`) are maintained separately in [`BWBrook/research-projects`](https://github.com/BWBrook/research-projects) (mount it at `projects/` using the commands above with `git@github.com:BWBrook/research-projects.git`).
 
 ## How this work is done
 

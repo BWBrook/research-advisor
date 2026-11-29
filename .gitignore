@@ -1,7 +1,8 @@
+# Live project folders (local only, or a separately cloned project-state repo)
+/projects/
+
 # Machine-specific paths, staging snapshots and local data
 /local.json
-/projects/*/local.json
-/projects/*/work/
 /work/
 /tmp/
 local/

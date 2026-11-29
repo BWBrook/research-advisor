@@ -29,7 +29,7 @@ This harness applies Rich Sutton's *Bitter Lesson* to scientific delegation—av
 
 Inspect the local filesystem through your normal tools—start from a path the user supplies or neighbouring project directories. Never ask the user to paste reports or file trees that you can read directly.
 
-Each project keeps machine-specific absolute paths in a gitignored `projects/<slug>/local.json` copied from `local.example.json`. Record only paths actually observed on disk. Record stable source commits and portable project-relative references in `projects/<slug>/STATE.md`.
+Each active project lives in `projects/<slug>/` (with `brief.md`, `STATE.md`, optional `charter.md`, and local-only `local.json` and `work/`). Because `/projects/` is gitignored in `research-advisor`, you can keep `projects/` purely local on one machine or clone your own separate project-state Git repository directly into `projects/` (committing state updates with `git -C projects`) so multiple machines stay in sync without Git submodules or polluting the generic framework repository. Record machine-specific absolute paths in gitignored `projects/<slug>/local.json` copied from `local.example.json` (only paths actually observed on disk), and record stable source commits and portable project-relative references in `projects/<slug>/STATE.md`.
 
 Before working in a scientific repository, read its own `AGENTS.md` / `CLAUDE.md` and `README.md`. An existing instruction to keep developing the science may conflict with Workflow A's writing-only brief—surface and resolve that conflict under the live user's direction rather than silently altering the scientific repo's instructions.
 

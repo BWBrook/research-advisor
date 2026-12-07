@@ -109,28 +109,28 @@ build_baseline() {
 EOF
 
     cat > "$BASELINE_DIR/AGENTS.md" <<EOF
-# Isolated Experiment A workspace — $PROJECT
+# Isolated Track A workspace — $PROJECT
 
-This is a curated, single-commit baseline exported from \`$PROJECT@$short_sha\` ($commit) for independent editorial reconstruction.
+This is a curated, single-commit baseline exported from \`$PROJECT@$short_sha\` ($commit) for independent manuscript composition or reconstruction (A-Rescue or A-Fresh).
 
 ## Strict boundaries
 
-- Read \`INPUT.md\` first for scope, allowed files, reading order and target venue constraints.
-- Treat the science, analyses and evidence as settled. Do not run analyses, modify data/code or broaden scope.
+- Read \`INPUT.md\` first for mode (A-Rescue vs. A-Fresh), scope, allowed files, reading order and target venue constraints.
+- Treat the science, analyses and evidence as settled. Do not run analyses, modify data/code or broaden scope (if final analysis scripts are included in A-Fresh, treat them as strictly read-only verification references).
 - Work independently. Do not read or consult other scientists' workspaces, branches or reports.
 - **Do not query the Correspondence Board** (via MCP or otherwise), read prior chat transcripts, inspect the parent repository, or rely on prior project memory about this study.
-- During reconnaissance (A1), do not edit repository files; write only your assessment to \`output/\`.
+- During conception (A1), do not edit repository files; write only your assessment to \`output/\`.
 - If \`resources/\` is present, treat its files as read-only reference material (e.g. paper PDFs or frozen data); never modify or commit them.
 EOF
 
     cat > "$BASELINE_DIR/CLAUDE.md" <<'EOF'
-# Experiment A workspace instructions
+# Track A workspace instructions
 
 Read `AGENTS.md` and `INPUT.md` before beginning. Obey all isolation boundaries strictly (no Correspondence Board, no peer workspaces, no parent repository inspection, no prior project memory).
 EOF
 
     cat > "$BASELINE_DIR/GEMINI.md" <<'EOF'
-# Experiment A workspace instructions
+# Track A workspace instructions
 
 Read `AGENTS.md` and `INPUT.md` before beginning. Obey all isolation boundaries strictly (no Correspondence Board, no peer workspaces, no parent repository inspection, no prior project memory).
 EOF

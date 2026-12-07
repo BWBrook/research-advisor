@@ -8,26 +8,27 @@ You are the **fresh primary writer** working directly with the lead scientist to
 
 ## Reading order (everything is inside `~/writer/<slug>`)
 
-1. **Primary evidence and bounds first:** `INPUT.md`, figures (plus PNG previews), claims ledger, interpretation contract, primary summary CSVs and verified bibliography.
+1. **Primary evidence and bounds first:** `INPUT.md`, locked figures (plus PNG previews), claims ledger / interpretation contract (if present), primary summary CSVs/outputs (plus read-only scripts in A-Fresh), and verified bibliography.
 2. **Adviser audit and scientist grist second:** `grist/adviser-a2-synthesis.md` (apples-to-apples word/citation/freshness audit and verified errors to avoid) and the frozen drafts under `grist/{claude,codex,gemini}/`.
 
 ## Settled direction and hard bounds
 
-- **Compose completely fresh in ONE unified voice.** Harvest the strongest structural moves, framing hooks, tables and verified catches across all three drafts—**never patchwork-stitch paragraphs** across drafts.
+- **Compose completely fresh in ONE unified voice (primary home of `sci-draft`).** If the `sci-draft` skill is installed, use its selection-before-prose workflow (Decision Blueprint → Claim Index → Explicit Cut List → 3-tier Number Budget → Paragraph Skeleton → fresh composition → `draft_check.py`). Harvest the strongest structural moves, framing hooks, tables and verified catches across all three drafts—**never patchwork-stitch paragraphs** across drafts.
 - **Settled macro-spine:** `[Insert agreed spine—e.g. standard venue IMRaD + Archive-First Results, figure order, key narrative priorities.]`
 - **Hard venue, length and format bounds:** `[Word target & ceiling, Abstract cap, anonymity rules, figures retained unchanged, omit inline ledger spans until integration, required declarations.]`
 - **Citations:** Every `[@key]` must resolve in the verified bibliography. Baseline citations are not canonical—keep co-authors' relevant works and core field anchors; drop genuine padding and add only verified bibliography entries that earn their place.
-- **Hard scientific invariants:** Preserve all settled claims and substantive interpretation bounds while keeping the lifted style-policing rules lifted and avoiding every factual slip flagged in `grist/adviser-a2-synthesis.md`.
+- **Hard scientific invariants:** Preserve all settled claims and substantive interpretation bounds while keeping lifted style-policing rules lifted and avoiding every factual slip flagged in `grist/adviser-a2-synthesis.md`.
 - **Creative choices explicitly yours (to propose and refine with the lead scientist):** `[e.g. final article title, Table 1 scope/design, exact sub-ordering of figures, non-core citation curation.]`
 
 ## Deliverables (inside `output/`)
 
 1. `output/FINAL-main.md` — complete, unified, publication-ready manuscript.
 2. `output/FINAL-figures.md` — crisp, non-repetitive figure captions in final order.
-3. `output/FINAL-coverage.md` — short header (model/harness, title, figure order, verified Pandoc word counts for Abstract/body/captions/total, citation count & changes vs. baseline, `Status: ready for lead-scientist review`) + compact scientific-unit coverage table flagging any new values for ledger registration.
+3. `output/FINAL-coverage.md` — short header (model/harness, title, figure order, verified Pandoc word counts for Abstract/body/captions/total, citation count & changes vs. baseline, `Status: ready for lead-scientist review`) + compact scientific-unit coverage table (plus Cut List / Canonical Term Map / any new values for ledger registration).
 
 ## Boundaries & collaboration
 
 - **Do not query any Correspondence Board**, inspect the parent scientific repository, read `git log`, or read excluded renderings. Do not edit source baseline files or `grist/`.
-- **Execute the full first draft autonomously** (verifying your own Pandoc word counts and citation keys before reporting), then run an `audit-ai-writing` pass (`--genre scientific` scanner + manual cluster check: trim excess em dashes, repeated `X, not Y` / `rather than` antitheses, stacked triads, copulative avoidance and aphoristic closers while preserving exact terms of art and scientific meaning).
+- **Execute the full first draft autonomously** (verifying your own Pandoc word counts, citation keys, and `draft_check.py` where installed).
+- **Pre-human editorial check (`sci-edit`):** Pause before human review so a **fresh-context `sci-edit` (`review` mode)** pass can audit prose clarity and rhetorical clusters without overwriting your voice (or run a light self-check + `audit-ai-writing --genre scientific` if authorised). Apply only genuine fixes and verify zero silent drift with `sci-edit`'s `scripts/diff_invariants.py`.
 - Present a concise editorial note on your key choices so you and the lead scientist can refine the draft (using `scrivmark` for inline edits and margin comments where available) before freezing it for the scientists' final scientific-fidelity audit.

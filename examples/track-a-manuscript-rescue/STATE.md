@@ -1,6 +1,6 @@
 # State: `example-sampling-bias` (Track A illustrative example)
 
-Updated: YYYY-MM-DD. **Status:** A3 unified draft and de-AI pass verified; ready for human line-edit and A4 fidelity audit.
+Updated YYYY-MM-DD. **The A3 author review is open.** A4 awaits the lead scientist’s sign-off.
 
 - **Source commit:** `example-sampling-bias@a1b2c3d`
 - **Curated baseline commit:** `9f8e7d6` (remote-free clones at `~/{codex,claude,gemini}/example-sampling-bias`; local paths in gitignored `local.json`)
@@ -27,13 +27,15 @@ Apples-to-apples Pandoc `--citeproc` plain-text check (baseline = `4,990` words,
 | **Claude** | `4,680` | `228` | 42/42 | `2.9%` | Strongest journal IMRaD spine; clean fidelity |
 | **Gemini** | `4,530` | `224` | 44/42 *(+2 valid)* | `2.2%` | Strongest summary table; 1 misattributed simulation row count (caught from CSV) |
 
-## Active stage: A3 — Fresh primary writer (`~/writer/example-sampling-bias`)
+## A3 drafting and review
 
 - Fresh writer composed unified manuscript on the IMRaD empirical-first spine (`4,560` words, Abstract `222`, 42/42 valid citations, `0` anonymity leaks, `0` stray build markup).
-- `audit-ai-writing --genre scientific` pass trimmed em-dash clusters (`16 → 4`), removed repetitive `X, not Y` antitheses, and verified all headline counts directly against primary CSVs.
+- After a fresh-context editorial review, the writer revised the text. The adviser froze the return at `ab12cd3` and verified the changes against the tables and ledger.
+- **Edit in Scrivmark.** Base `bc23de4` incorporates the adviser’s edits. At opening there were zero pending drafts, comments or changes. Checked the viewer for three inline figures, one inline table and a single final References section with 42 entries.
+- **Read the adviser’s review.** Opened `work/author-review/adviser-review.html` offline and checked its evidence pointers. The review identifies both versions. Local paths, viewer address and round are in ignored `local.json`.
 
 ## Next action
 
-1. Lead scientist line-edit pass on the unified draft.
-2. Freeze final text and run Stage A4 scientific-fidelity audit across all three scientists (numbers, bounds, captions, coverage).
+1. The lead scientist edits the Scrivmark manuscript. The writer responds to the returned edits and comments. Obtain sign-off.
+2. Freeze the approved text and captions, check the split files against the reviewed copy and run A4 with all three scientists. Keep the adviser’s assessment outside their packets.
 3. Integrate into upstream repository, restore ledger bindings, build with `makedoc`, sync `supplement.md` and `for-agents.md`, and archive temporary clones with `scripts/archive-pilot-clones.sh --delete-sources`.

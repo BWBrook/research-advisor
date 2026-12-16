@@ -29,6 +29,8 @@ A lightweight harness for completing scientific research and manuscript reconstr
 | **C: Tabula-rasa research** | A bare (or nearly bare) repository: a fresh idea, North Star and optional primary data (or public-data/theory/simulation remit), with zero prior code or AI ideation. | A defensible investigation, model or tool built from scratch—including an honest null, negative or stop decision if warranted. | [workflows/C-tabula-rasa.md](workflows/C-tabula-rasa.md) |
 | **D: Open-source game dev** | A half-finished game prototype (D-Rebase) or bare game concept (D-Greenfield), with Founder vision and optional shared reference texts/assets. | A genuinely playable, independently playtested open-source game—using cross-family blind playtesting, visual checks and brief Founder play sessions as the oracle. | [workflows/D-game-dev.md](workflows/D-game-dev.md) |
 
+For both Track A entry modes, the [lead author receives two artefacts](workflows/A-manuscript-rescue.md#lead-author-review). The clean Scrivmark manuscript incorporates agreed edits, places figures and tables inline and ends with one References section. A separate offline adviser’s review explains the evidence, editorial decisions and outstanding questions.
+
 ## Repository layout
 
 - [AGENTS.md](AGENTS.md) (`CLAUDE.md`, `GEMINI.md`): adviser role, delegation boundary and isolation rules.

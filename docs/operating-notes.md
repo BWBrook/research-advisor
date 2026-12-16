@@ -139,11 +139,42 @@ Keep submissions frozen before comparison or review. Never rely on a scientist's
 **Skip redundant intermediate cross-critique when a direct adviser audit suffices.** If the drafts are heading into a fresh primary writer session (`~/writer/<slug>`), asking the three scientists to cross-critique each other's intermediate drafts burns attention on prose you are about to replace. Reserve the three scientists' critical pass for a **final scientific-fidelity audit** of the primary writer's unified manuscript. In Tracks B and C (project rebase or tabula-rasa research), by contrast, **fresh-session, read-only Stage 3 cross-critique** over a self-contained frozen `output/[b3|c3]-packet/` (with adviser-verified build, test/oracle, and uniform parent+worker process-tree RSS benchmarks) has exceptionally high ROI: starting brand-new chat threads eliminates compacted Stage 2 logs and defensive attachment, and independent model families routinely catch unique release-blocking bugs or methodological flaws the others miss.
 
 **Default finishing toolchain for Track A manuscripts (`sci-draft`, `sci-edit`, `scrivmark`, `makedoc`):**
-- **Drafting & editorial review (`sci-draft` + `sci-edit`):** Skip `sci-edit` on intermediate A2 scientist drafts (keep `sci-draft` optional/light-touch in A2, mainly for A-Fresh selection discipline). Make **Stage A3** (`~/writer/<slug>`) the primary home of **`sci-draft`** (Blueprint → Claim Index → Cut List → Paragraph Skeleton → fresh prose + `draft_check.py`), followed before human review by a **fresh-context `sci-edit` (`review` mode)** pass so clarity and rhetorical clusters are audited without overwriting the primary writer's voice, plus `scripts/diff_invariants.py` (and optional `audit-ai-writing --genre scientific` cluster scan). Never run `sci-edit` in Stage A4 (fidelity critics only) or *before* Track A on a structurally broken draft.
-- **Human line-edit loop (`scrivmark`):** Use `scrivmark` on a tracked branch (inside `~/writer/<slug>` or the target repo) for the lead scientist's inline edits and margin comments, letting the primary writer process and respond to each item cleanly.
+- **Drafting and editorial review.** Keep `sci-draft` optional in A2 and skip `sci-edit` on intermediate drafts. At A3 the primary writer uses `sci-draft` and `draft_check.py`. Keep the Headline Crosswalk, Cut List and Term Map in `FINAL-coverage.md`, outside the article and the adviser’s review. Arrange a fresh-context `sci-edit` pass in `review` mode before the human read. Check the revision with `scripts/diff_invariants.py` and optionally `audit-ai-writing --genre scientific`. Reserve A4 for fidelity checks and avoid polishing a structurally broken draft before Track A.
+- **Human line edit.** Prepare the [two Track A artefacts](../workflows/A-manuscript-rescue.md#lead-author-review) using the checklist below. The lead scientist edits the clean Scrivmark copy and can consult the separate adviser’s review at any time.
 - **Build and living-paper sync (`makedoc` + `living-paper`):** Once fidelity-audited and moved back to the scientific repository with ledger bindings restored, build PDF/DOCX outputs and verify checks with `makedoc`. In living-paper repos, reserve the fresh primary writer for human-facing products (`main.md`, `brief.md` via `sci-draft` `brief-craft.md`) and assign the agent-facing index (`for-agents.md`), claims ledger sync and `supplement.md` alignment to the scientists.
 
 Do not average incompatible scientific claims or patchwork-stitch favourite paragraphs across drafts (which recreates accretive prose). Pick one coherent structural spine, compose fresh in one voice, apply evidence-backed fidelity fixes, and move to collaborator review or release.
+
+### Track A author review
+
+**Assemble the review copy before starting Scrivmark.** Keep the frozen A3b return intact. Work on a tracked branch in a dedicated review workspace. Record the writer’s version and the adviser’s incorporated edits separately. Recheck material changes against the evidence, including numbers, units, qualifiers, citations and attribution.
+
+- Use the first substantive discussion of each display to place its complete block inline. Keep caption text, identifiers, sizing and working links to the verified graphics. Check paths relative to the assembled file. Keep tables inline too.
+- Scrivmark reads files in the configured order. Listing a captions file after the main text can leave all the figures under a trailing References heading. Project build placeholders such as `<div id="figures"></div>` do not place them for you. Omit spent placeholders and exclude any already incorporated caption file from the review file list.
+- With a generated bibliography, let the renderer supply the final References heading. Remove any redundant empty heading from the review copy. With a manual list, retain its heading and entries together and disable duplicate generation. Preserve real reference text and notes.
+
+For example, track the assembled Markdown, figures and reference data, run `scrivmark init text/article.md` in the new workspace and check `scrivmark.toml` before `scrivmark start`. This configuration uses one assembled article and a CSL YAML bibliography.
+
+```toml
+[manuscript]
+files = ["text/article.md"]
+bibliography = ["references/refs.yaml"]
+```
+
+**Prepare the assessment separately.** Write the [adviser’s review](../examples/track-a-manuscript-rescue/adviser-review.md) under the project’s ignored `work/` directory. Use local assets and link to evidence. Keep the assessment out of the Scrivmark file list, blind review packets and submission. From the framework root, render the standalone report with the [included stylesheet](adviser-review.css) or an equivalent local template.
+
+```sh
+review_dir="projects/<slug>/work/author-review"
+pandoc "$review_dir/adviser-review.md" --standalone --math-method=mathml \
+  --resource-path="$review_dir:." --css=docs/adviser-review.css --embed-resources \
+  -o "$review_dir/adviser-review.html"
+```
+
+**Verify both links before handover.**
+
+1. Inspect `scrivmark status --json` for the correct reviewer, open round and base commit. A fresh round starts with zero drafts, threads and changes. Run `scrivmark serve` in that workspace and check the actual viewer. Follow the figure links. Compare the order and count of displays, captions, equations and bibliography entries against the approved inputs. Check images load, citations resolve and the sole References heading follows the last manuscript section.
+2. Open the standalone HTML offline. Check readability, links and the distinction between edits already made and decisions still needed. Record the versions and checks in `STATE.md`. Keep the workspace, round, base, local viewer address and assessment path in ignored `local.json`. Recheck the live address on resumption.
+3. If the author has already begun, preserve the existing round. Inspect and back up the current edits and thread anchors before any repair. Preview the smallest change, then verify comment identities, text, placement and the author’s edits afterwards. Never clear a live review to meet the fresh-round checks. Identify any layout-only changes for the writer at handback.
 
 ## 7. Keep the process light (and archive-clean when done)
 

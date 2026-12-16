@@ -36,5 +36,12 @@
     "prompt": null,
     "outputs": [],
     "status": null
+  },
+  "scrivmark": {
+    "workspace": null,
+    "round": null,
+    "base": null,
+    "viewer_at_handoff": null,
+    "adviser_review": null
   }
 }

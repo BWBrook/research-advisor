@@ -22,8 +22,8 @@ You are the **fresh primary writer** working directly with the lead scientist to
 
 ## Deliverables (inside `output/`)
 
-1. `output/FINAL-main.md` — complete, unified, publication-ready manuscript.
-2. `output/FINAL-figures.md` — crisp, non-repetitive figure captions in final order.
+1. `output/FINAL-main.md` — complete, unified manuscript. Keep tables inline and give each figure a clear callout where you first discuss it. Follow the project’s source conventions for insertion points and references.
+2. `output/FINAL-figures.md` — crisp, non-repetitive captions in final order, keyed to the callouts and the supplied graphics. Note any ambiguous placement in the coverage file.
 3. `output/FINAL-coverage.md` — short header (model/harness, title, figure order, verified Pandoc word counts for Abstract/body/captions/total, citation count & changes vs. baseline, `Status: ready for lead-scientist review`) + compact scientific-unit coverage table / Headline Crosswalk (plus concise `item -> destination` Cut List, Canonical Term Map, and any new values for ledger registration).
 
 ## Boundaries & collaboration
@@ -31,4 +31,5 @@ You are the **fresh primary writer** working directly with the lead scientist to
 - **Do not query any Correspondence Board**, inspect the parent scientific repository, read `git log`, or read excluded renderings. Do not edit source baseline files or `grist/`.
 - **Execute the full first draft autonomously** (verifying your own Pandoc word counts, citation keys, and `draft_check.py` where installed).
 - **Pre-human editorial check (`sci-edit`):** Pause before human review so a **fresh-context `sci-edit` (`review` mode)** pass can audit prose clarity and rhetorical clusters without overwriting your voice (or run a light self-check + `audit-ai-writing --genre scientific` if authorised). Apply only genuine fixes and verify zero silent drift with `sci-edit`'s `scripts/diff_invariants.py`.
-- Present a concise editorial note on your key choices so you and the lead scientist can refine the draft (using `scrivmark` for inline edits and margin comments where available) before freezing it for the scientists' final scientific-fidelity audit.
+- Record your key choices and unresolved questions in the coverage file. Stop at handover. The adviser freezes the files, incorporates adjudicated edits and prepares two artefacts for the lead scientist. The editable Scrivmark copy has inline displays and one final References section. The adviser’s assessment is a separate offline document.
+- When the lead scientist returns the round, work from the reviewed text. Address each edit and comment, including caption changes. Preserve the incorporated wording unless a subsequent edit or evidence warrants a change. Flag unresolved decisions for sign-off before the independent fidelity audit.

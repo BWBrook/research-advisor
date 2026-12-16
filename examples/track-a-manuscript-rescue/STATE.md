@@ -29,13 +29,13 @@ Apples-to-apples Pandoc `--citeproc` plain-text check (baseline = `4,990` words,
 
 ## A3 drafting and review
 
-- Fresh writer composed unified manuscript on the IMRaD empirical-first spine (`4,560` words, Abstract `222`, 42/42 valid citations, `0` anonymity leaks, `0` stray build markup).
-- After a fresh-context editorial review, the writer revised the text. The adviser froze the return at `ab12cd3` and verified the changes against the tables and ledger.
+- Fresh writer composed unified manuscript on the IMRaD empirical-first spine using `sci-draft` (`4,560` words, Abstract `222`, 42/42 valid citations, `0` anonymity leaks, `0` stray build markup, `draft_check.py` clean, Headline Crosswalk and Cut List in `FINAL-coverage.md`).
+- After a fresh-context `sci-edit` review pass, the writer revised the text and verified zero silent drift with `scripts/diff_invariants.py`. The adviser froze the return at `ab12cd3` and verified the changes against the tables and ledger.
 - **Edit in Scrivmark.** Base `bc23de4` incorporates the adviser’s edits. At opening there were zero pending drafts, comments or changes. Checked the viewer for three inline figures, one inline table and a single final References section with 42 entries.
 - **Read the adviser’s review.** Opened `work/author-review/adviser-review.html` offline and checked its evidence pointers. The review identifies both versions. Local paths, viewer address and round are in ignored `local.json`.
 
 ## Next action
 
 1. The lead scientist edits the Scrivmark manuscript. The writer responds to the returned edits and comments. Obtain sign-off.
-2. Freeze the approved text and captions, check the split files against the reviewed copy and run A4 with all three scientists. Keep the adviser’s assessment outside their packets.
+2. Freeze the approved text, captions and `FINAL-coverage.md`, check the split files against the reviewed copy and run A4 with all three scientists. Keep the adviser’s assessment outside their packets.
 3. Integrate into upstream repository, restore ledger bindings, build with `makedoc`, sync `supplement.md` and `for-agents.md`, and archive temporary clones with `scripts/archive-pilot-clones.sh --delete-sources`.

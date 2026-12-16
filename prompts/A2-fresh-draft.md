@@ -43,7 +43,7 @@ Compose fresh, lucid, active, authoritative scientific prose for the target venu
 Within the bounds above, you have complete freedom over section structure, headings, narrative sequence, figure order (if permitted), whether to add a compact Markdown summary table, and your internal drafting and verification workflow. Leave technical machinery already documented in the Supplementary Information in the supplement rather than repeating it in `main.md`.
 
 - **Do not run `sci-edit` polishing passes on your A2 draft** — A2 supplies structurally distinct grist for the Stage A3 fresh primary writer.
-- If `sci-draft` is available (especially in **A-Fresh**), you may optionally draw on its selection discipline (Claim Index, Cut List, 3-tier Number Budget) without collapsing your distinct A1 narrative arc.
+- If `sci-draft` is available (especially in **A-Fresh**), you may optionally use its **Light mode** selection discipline to avoid repo-chronology data dumps without collapsing your distinct A1 narrative arc.
 
 ## Required `output/A2-coverage.md` format
 

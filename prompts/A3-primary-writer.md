@@ -13,7 +13,7 @@ You are the **fresh primary writer** working directly with the lead scientist to
 
 ## Settled direction and hard bounds
 
-- **Compose completely fresh in ONE unified voice (primary home of `sci-draft`).** If the `sci-draft` skill is installed, use its selection-before-prose workflow (Decision Blueprint → Claim Index → Explicit Cut List → 3-tier Number Budget → Paragraph Skeleton → fresh composition → `draft_check.py`). Harvest the strongest structural moves, framing hooks, tables and verified catches across all three drafts—**never patchwork-stitch paragraphs** across drafts.
+- **Compose completely fresh in ONE unified voice (primary home of `sci-draft`).** If the `sci-draft` skill is installed, use its selection-before-prose workflow (Decision Blueprint → Claim Index → proportional Argument Plan → fresh composition → `draft_check.py`), importing the locked macro-spine below and routing handover notes (Headline Crosswalk, Cut List, Term Map) into `output/FINAL-coverage.md` rather than appending them inside `output/FINAL-main.md`. Harvest the strongest structural moves, framing hooks, tables and verified catches across all three drafts—**never patchwork-stitch paragraphs** across drafts.
 - **Settled macro-spine:** `[Insert agreed spine—e.g. standard venue IMRaD + Archive-First Results, figure order, key narrative priorities.]`
 - **Hard venue, length and format bounds:** `[Word target & ceiling, Abstract cap, anonymity rules, figures retained unchanged, omit inline ledger spans until integration, required declarations.]`
 - **Citations:** Every `[@key]` must resolve in the verified bibliography. Baseline citations are not canonical—keep co-authors' relevant works and core field anchors; drop genuine padding and add only verified bibliography entries that earn their place.
@@ -24,7 +24,7 @@ You are the **fresh primary writer** working directly with the lead scientist to
 
 1. `output/FINAL-main.md` — complete, unified, publication-ready manuscript.
 2. `output/FINAL-figures.md` — crisp, non-repetitive figure captions in final order.
-3. `output/FINAL-coverage.md` — short header (model/harness, title, figure order, verified Pandoc word counts for Abstract/body/captions/total, citation count & changes vs. baseline, `Status: ready for lead-scientist review`) + compact scientific-unit coverage table (plus Cut List / Canonical Term Map / any new values for ledger registration).
+3. `output/FINAL-coverage.md` — short header (model/harness, title, figure order, verified Pandoc word counts for Abstract/body/captions/total, citation count & changes vs. baseline, `Status: ready for lead-scientist review`) + compact scientific-unit coverage table / Headline Crosswalk (plus concise `item -> destination` Cut List, Canonical Term Map, and any new values for ledger registration).
 
 ## Boundaries & collaboration
 

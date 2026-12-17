@@ -28,7 +28,7 @@ Be explicit about what is established from inspecting this workspace and verifie
 
 - **Bounded checks only:** You may inspect the supplied workspace/`resources/` and run tightly bounded primary-source lookups on competing tools, methods or literature. Cite only sources you actually inspect, disclose access limits, and label unverified novelty claims as unverified.
 - **No execution or edits:** Do **not** edit repository files, refactor code, install environments, run simulations/benchmarks, or make Git commits during B1.
-- **Strict isolation:** Work completely independently. Do **not** query or post to any Correspondence Board (MCP or otherwise), read peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect `~/work/research-advisor`, read unrelated local repositories, rely on cross-workspace memory or prior chats on this topic, or add Git remotes / push.
+- **Strict isolation:** Work completely independently. Do **not** query or post to any Correspondence Board (MCP or otherwise), read peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect the adviser repository (`research-advisor`), read unrelated local repositories, rely on cross-workspace memory or prior chats on this topic, or add Git remotes / push.
 
 ## Output and stopping contract
 

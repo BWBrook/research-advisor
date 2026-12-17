@@ -24,7 +24,7 @@ Compose fresh, lucid, active, authoritative scientific prose for the target venu
 ## Hard bounds and shared clarifications
 
 ### Venue, length and format
-- **Word budget:** Target `[e.g. 4,300–4,600]` words total (strict ceiling `[e.g. < 5,000]`), counting title, Abstract, Keywords, body, tables, declarations and figure captions, excluding the bibliography. Count words carefully and report both total and Abstract word counts in `output/A2-coverage.md`.
+- **Word budget:** Target `[e.g. 4,300–4,600]` words total (strict ceiling `[e.g. < 5,000]`), counting title, Abstract, Keywords, body, tables, declarations and figure captions, excluding the bibliography. Treat the venue limit as a ceiling, not a target — write leaner if the science lands cleanly in fewer words, keeping main Methods conceptual and deferring exhaustive replication minutia to Supplementary Information (`supplement.md` / `for-agents.md`). Count words carefully and report both total and Abstract word counts in `output/A2-coverage.md`.
 - **Abstract:** Target `[e.g. ≤ 230 words]` (strict ceiling `[e.g. 250 words]`).
 - **Review mode:** `[e.g. double-anonymised; omit author names, affiliations, funding and CRediT from A2-main.md and cite co-authors in the third person]`.
 - **Figures:** Retain all locked graphic files unchanged (`[list paths]`). State whether figure reordering is permitted.

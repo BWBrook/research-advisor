@@ -32,7 +32,7 @@ Execute **Stage 2** of `output/CHARTER.md` autonomously inside this isolated wor
 ## Strict boundaries
 
 - **Not paper-shaped unless explicitly commissioned:** Do **not** draft a journal manuscript, lay brief or submission prose here unless `output/CHARTER.md` explicitly requests it. Deliver verified software/analyses, reproducible outputs and a concise technical report ready for frozen Stage 3 cross-critique.
-- **Strict isolation:** Work completely independently. Do **not** query or post to any Correspondence Board (MCP or otherwise), read peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect `~/work/research-advisor`, read unrelated local repos, or rely on cross-workspace memory/prior chats on this topic.
+- **Strict isolation:** Work completely independently. Do **not** query or post to any Correspondence Board (MCP or otherwise), read peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect the adviser repository (`research-advisor`), read unrelated local repos, or rely on cross-workspace memory/prior chats on this topic.
 - **Git hygiene:** Commit cleanly on local `main` (leave `git status` clean except gitignored `output/` and `resources/`). Do **not** add Git remotes, push anywhere, or overwrite prior round outputs (`output/[B1|C1]-*`).
 - **Honesty:** Never invent published parameters or observations; cite only inspected sources; report null, negative, or infeasible findings and any deviations transparently.
 

@@ -38,7 +38,7 @@ Return a self-contained assessment covering:
    - **[A-Fresh]:** Propose a tight **4–6 figure / 1–2 table story plan** from the existing outputs (noting any minor deterministic re-plotting or summary-table extraction needed before drafting — distinct from new analysis) and list the **core literature anchors** that need DOI verification for the bibliography.
 4. **Alternative narratives:** Propose two or three substantially different ways to frame and organise this same science for the target venue. For each, state the opening hook, central question, and sequence of evidence. Recommend one and explain the trade-offs.
 5. **Prose specimen (150–250 words):** Draft *either* a candidate Abstract *or* the opening two paragraphs of your recommended narrative. This tests actual voice, clarity, and precision — not just an outline.
-6. **Boundaries:** Identify what a cleaner narrative must not distort or silently omit. Note what technical detail can stay in (or move to) the supplement, tables, or figure captions without weakening the main argument. Do not preserve repetition merely because it exists.
+6. **Boundaries & three-tier split:** Identify what a cleaner narrative must not distort or silently omit. Aim for a lean human-readable main article (treating the venue word limit as a ceiling, not a target): note what exhaustive implementation or sensitivity detail belongs in the Supplementary Information / agent replication paper (`supplement.md` + `for-agents.md`, submitted as SI) rather than cluttering main prose. Do not preserve repetition merely because it exists.
 
 ## Strictly out of bounds
 

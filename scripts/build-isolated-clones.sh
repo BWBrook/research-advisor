@@ -157,7 +157,7 @@ This is a curated, single-commit, remote-free baseline exported from \`$PROJECT@
 
 - Read \`INPUT.md\` and your active assignment in \`output/\` before beginning.
 - Follow the active round's scope strictly: during rebase conception (B1), do not edit repository files, install environments, or run code/benchmarks—write only your brief to \`output/\`.
-- Work completely independently. Do not read or consult peer workspaces (\`~/codex/\`, \`~/claude/\`, \`~/gemini/\`), the adviser repository (\`~/work/research-advisor\`), or unrelated local repositories.
+- Work completely independently. Do not read or consult peer workspaces (\`~/codex/\`, \`~/claude/\`, \`~/gemini/\`), the adviser repository (\`research-advisor\`), or unrelated local repositories.
 - **Do not query or post to any Correspondence Board** (via MCP or otherwise), read prior chat transcripts, or rely on cross-workspace memory about this project.
 - Do not add Git remotes or push anywhere during independent rounds.
 - If \`resources/\` is present, treat its files as read-only reference material (e.g. paper PDFs or frozen datasets); never modify or commit them.

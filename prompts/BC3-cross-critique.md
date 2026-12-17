@@ -25,7 +25,7 @@ Inspect `VERIFIED-METRICS.md` and read the actual code, tests, analyses and repo
 
 - **Read-only critique:** Do **not** edit any repository files, modify the frozen packet, install packages, run heavy simulations, or make Git commits.
 - **Tiny reproducers allowed:** You may run brief (`< 5 s`) read-only snippets sourcing code from the frozen packet strictly to confirm a suspected bug or edge case; list any checks run in your header.
-- **Strict isolation:** Inspect only this workspace and its frozen packet. Do **not** read live peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect `~/work/research-advisor`, read unrelated local repos, or query/post to any Correspondence Board.
+- **Strict isolation:** Inspect only this workspace and its frozen packet. Do **not** read live peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect the adviser repository (`research-advisor`), read unrelated local repos, or query/post to any Correspondence Board.
 
 ## Output and stopping contract
 

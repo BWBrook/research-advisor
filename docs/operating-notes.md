@@ -25,11 +25,19 @@ This harness applies Rich Sutton's *Bitter Lesson* to scientific delegation—av
 - **Guard against code golf:** Unlike a formal proof kernel, raw line-count compression in empirical science or scientific software can easily *degrade* comprehension (clever one-liners, opaque tricks, stripped guards). Counts are diagnostic evidence, not the objective (aligning with the `kill-your-darlings` discipline for software/pipeline pruning).
 - **Keep it opt-in and proportionate:** Track A *already is* communication distillation of settled science. On Tracks B, C and D, run an optional bounded distillation pass ([prompts/distillation.md](../prompts/distillation.md)) only when complexity actually accumulated or when simplifying a validated Track C model might expose a cleaner governing mechanism—using **one builder + one short legibility/oracle diff check** by default (reserving parallel multi-family distillation for major Track C theoretical/model questions where competing simpler explanations could exist), with explicit permission to conclude *"already near minimal."*
 
+**When to skip the 3-family loop (proportionality triage):**
+- **Sound manuscript spine + bloated prose:** run `sci-edit` directly with `diff_invariants.py` (no Track A needed).
+- **Patch releases, UX/presentation polish, or focused art drops between cycles:** run a **1-builder + 1-auditor** (or in-house + single-critic challenge) pass rather than a full 3-family cycle.
+- **Short exploratory spikes or routine maintenance:** use an ordinary single session directly in the target repo.
+- **Reserve the full 3-family loop** for work where independent architectural, conceptual, or adversarial red-teaming signal genuinely changes the outcome.
+
 ## 1. Locate the project and register local paths
 
 Inspect the local filesystem through your normal tools—start from a path the user supplies or neighbouring project directories. Never ask the user to paste reports or file trees that you can read directly.
 
 Each active project lives in `projects/<slug>/` (with `brief.md`, `STATE.md`, optional `charter.md`, and local-only `local.json` and `work/`). Because `/projects/` is gitignored in `research-advisor`, you can keep `projects/` purely local on one machine or clone your own separate project-state Git repository directly into `projects/` (committing state updates with `git -C projects`) so multiple machines stay in sync without Git submodules or polluting the generic framework repository. Record machine-specific absolute paths in gitignored `projects/<slug>/local.json` copied from `local.example.json` (only paths actually observed on disk), and record stable source commits and portable project-relative references in `projects/<slug>/STATE.md`.
+
+**Cross-machine continuity:** When switching hosts between cycles, pull `research-advisor` and `git -C projects pull --ff-only`, recreate a fresh host-specific `projects/<slug>/local.json` (never commit host paths), and sync any persistent read-only `~/shared/<slug>` reference/data pool onto the new host (via shared storage or script) before staging the next cycle's fresh isolated clones.
 
 Before working in a scientific repository, read its own `AGENTS.md` / `CLAUDE.md` and `README.md`. An existing instruction to keep developing the science may conflict with Workflow A's writing-only brief—surface and resolve that conflict under the live user's direction rather than silently altering the scientific repo's instructions.
 
@@ -76,7 +84,7 @@ The adviser runs from this repository. The three independent scientists (Codex, 
 
 **Dedicated primary-writer workspace (`~/writer/<slug>`):**
 
-- When using a **fresh primary writer** to compose the final manuscript (in Track A after scientist drafts, or at the end of Track B or C only once the lead scientist explicitly triggers a manuscript), stage a dedicated, remote-free clone at `~/writer/<slug>` using `scripts/stage-writer-workspace.sh`.
+- When using a **fresh primary writer** to compose the final manuscript (in Track A after scientist drafts, or via Fast-track `A-Fresh` after Track B/C), stage a dedicated, remote-free clone at `~/writer/<slug>` using `scripts/stage-writer-workspace.sh` (pass `--grist-dir <dir>` if frozen drafts sit under `projects/<slug>/work/` or cycle-named folders, or `--no-grist` for Fast-track `A-Fresh`).
 - Keeping the writer separate from `~/{codex,claude,gemini}/<slug>` leaves all three scientist clones clean and intact for the **final scientific-fidelity audit** on the finished manuscript.
 - Place frozen scientist drafts and the adviser's verified audit synthesis inside a gitignored, read-only (`chmod a-w`) `grist/` directory inside `~/writer/<slug>`, alongside the curated primary evidence and `output/ASSIGNMENT-WRITE.md`. This gives the fresh writer full visual and textual context in one desktop window with zero cross-workspace friction.
 

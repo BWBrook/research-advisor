@@ -24,7 +24,7 @@ Be explicit about what is verified from inspected inputs or primary sources, wha
 
 - **Bounded checks only:** You may inspect `INPUT.md`, any read-only files in `resources/`, and run tightly bounded checks of literature novelty, competing tools or public data availability. Cite only sources you actually inspect, disclose access limits, and never present training memory as a completed literature search.
 - **No execution or edits:** Do **not** write analysis code, modify repository files, install environments, run simulations, scrape bulk datasets, or make Git commits during C1.
-- **Strict isolation:** Work completely independently. Do **not** query or post to any Correspondence Board (MCP or otherwise), read peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect `~/work/research-advisor`, read unrelated local repositories, rely on cross-workspace memory or prior chats on this topic, or add Git remotes / push.
+- **Strict isolation:** Work completely independently. Do **not** query or post to any Correspondence Board (MCP or otherwise), read peer workspaces (`~/codex/`, `~/claude/`, `~/gemini/`), inspect the adviser repository (`research-advisor`), read unrelated local repositories, rely on cross-workspace memory or prior chats on this topic, or add Git remotes / push.
 
 ## Output and stopping contract
 

@@ -43,7 +43,16 @@ Compare the three independent conceptions before shared deliberation. Look speci
   - *Tool / reusable pipeline:* select one clean backbone, run a focused hardening sprint (C4) harvesting verified peer fixes/checks, then a short read-only diff audit (C5) before publishing.
   - *Empirical / simulation / theoretical investigation:* freeze the adjudicated primary codebase and evidence ledger (verifying any cross-family robustness checks that materially inform the conclusion) without merging redundant pipelines.
 - **Optional Stage C4b — Model & pipeline distillation (highest-ROI Track C dividend):** Once C3/C4 locks down a validated discovery, model or codebase as a hard behavioural oracle, consider a bounded [distillation pass](../prompts/distillation.md) before deciding whether to publish or draft a paper (`docs/operating-notes.md` §0). Challenge the agent on *both* scientific formulation (can fewer governing mechanisms reproduce the validated findings?) and code clarity (separating routine plumbing from the novel core)—authorising *"already near minimal"* as a valid exit and keeping one builder + one short legibility check as the default (using parallel families only when multiple competing simplified mechanisms are scientifically interesting).
-- **Optional final communication:** Only when the lead scientist explicitly decides the adjudicated evidence warrants a paper, stage a dedicated fresh-writer workspace (`~/writer/<slug>` via `scripts/stage-writer-workspace.sh`) and compose afresh (see [Track A](A-manuscript-rescue.md) Stage 3–4).
+## Evidence accretion & optional `living-paper` handoff (Track C → Track A)
+
+- **Accrete evidence, not manuscript prose during C1–C5:** Do not maintain a rolling draft manuscript while hypotheses, models, or distillation are still in flux. Instead, accrete the structured `living-paper` evidence backbone as results lock down:
+  - Derive `estimands.md` directly from the pre-registered Charter and update only on explicit scope decisions.
+  - Record findings in `claims.csv` (`provisional` in Stage C2/C4 → upgraded to `supported` after independent Stage C3 cross-critique and C5/adviser verification, recording exact reproducing commands and failure bounds).
+  - Accumulate compact summary CSVs, deterministic figure scripts, and verified DOIs in a starter `refs.yaml` as primary sources are cited.
+- **When the lead scientist triggers a `living-paper` trio (after C4/C4b/C5):** Complete any optional **C4b distillation** *first* so the paper explains the distilled governing mechanism rather than exploratory scaffolding. Then:
+  1. Bootstrap the `living-paper` scaffold (`init_paper.py`), stamp verified `claims.csv` entries against the locked Track C commit (`uv run tools/claims.py stamp ...`), and confirm `estimands.md` and `refs.yaml`.
+  2. Hand off to **[Track A (`A-Fresh`)](A-manuscript-rescue.md)** using **Standard `A-Fresh`** (`A1 → A1.5 → A2 → A3 → A4 → A5`) for empirical, simulation, or theoretical articles, or **Fast-track `A-Fresh`** (`A1.5 → A3a → A3b → Scrivmark → A4 → A5`) only when a short note's spine and displays are already settled.
+  3. Complete the full `living-paper` trio in [Track A Stage A5](A-manuscript-rescue.md#stage-a5--integration-makedoc-build-and-living-paper-trio): `main.md` + `figures.md` → `supplement.md` + `for-agents.md` → fresh two-page `brief.md` → `makedoc` checks, `CITATION.cff`, and Zenodo DOI.
 
 ## Post-pilot reflection & workspace cleanup
 

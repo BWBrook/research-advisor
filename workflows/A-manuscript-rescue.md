@@ -39,13 +39,15 @@ The adviser reads all three assessments directly and compares them with the lead
 - What genuine narrative trade-offs exist (e.g. archive-first vs. mechanism-first)?
 - Did any scientist catch a concrete factual ambiguity, wording error, or note-vs-code contradiction?
 
-**Stage A1.5 — Deterministic display, ledger & bibliography lock (*A-Fresh* only):** Before launching A2, lock the shared ground truth once from the frozen outputs (zero new modelling):
+**Stage A1.5 — Deterministic display, ledger & bibliography lock (*A-Fresh* only):** Before launching drafting, lock the shared ground truth once from the frozen outputs (zero new modelling):
 - Deterministically generate or select the agreed publication figure set (plus PNG previews) and any derived summary tables directly from the frozen outputs.
 - Build/verify a starter bibliography (`refs.yaml` / `.bib`) from DOI/Crossref/OpenAlex metadata — never from memory — covering the agreed core citations.
-- Record a starter claims ledger (`claims.csv` or structured evidence table) mapping headline values to exact output files/scripts.
-- Refresh the isolated clones (or attach the identical locked packet) so all three A2 writers draft against **identical figures, numbers, and verified citations**.
+- Record or stamp a claims ledger (`claims.csv`, marking verified Track B/C findings `supported` via `living-paper`'s `tools/claims.py stamp`) mapping headline values to exact output files/scripts.
+- Refresh the isolated clones (or attach the identical locked packet) so downstream writers draft against **identical figures, numbers, and verified citations**.
 
-Choose the A2 arrangement based on real evidence rather than ritual: three independent full drafts (free or shared narrative), or one primary drafter with two independent critics.
+**Choose the drafting subtrack based on real evidence rather than ritual:**
+- **Standard (`A1 → [A1.5] → A2 → A3 → A4 → A5`):** Default for empirical, simulation, or major conceptual papers — three independent A2 drafts (or one primary drafter + two critics) supply genuine structural diversity before the fresh primary writer composes `main.md`.
+- **Fast-track *A-Fresh* (`A0/bootstrap → A1.5 → A3a → A3b → Scrivmark → A4 → A5`):** Optional for concise Software Notes or short application papers handed off from Track B/C where the narrative spine and 3–4 displays are already settled — skip A2, stage `~/writer/<slug>` directly from the locked evidence packet (no peer drafts in `grist/`), and keep the full A3b `sci-edit` review, clean Scrivmark handover, and 3-scientist A4 fidelity audit intact.
 
 ## Stage A2 — Fresh composition with coverage protection (A2)
 
@@ -95,12 +97,11 @@ The lead scientist edits and comments in the live round. On return, the primary 
 | **A4 (3 fidelity critics)** | No *(consumes `FINAL-coverage.md`)* | **No** | Prevents three style committees from re-accreting defensive prose while using the Headline Crosswalk and Cut List to audit fidelity. |
 | **A5 (`brief.md`)** | **Yes (Light mode, `brief-craft.md`)** | Optional review | Composes the two-page plain-language brief fresh from the settled Claim Index (`draft_check.py --brief`). |
 
-## Stage A5 — Integration, `makedoc` build and `living-paper` products
+## Stage A5 — Integration, `makedoc` build and `living-paper` trio
 
-- Restore the project’s figure insertion points, caption files and bibliography convention where needed. Check the built paper against the approved text for missing or duplicated displays, captions, citations and References headings.
-- **Integrate and build with `makedoc`:** Move the fidelity-checked manuscript back into the scientific repository, update or create the claims ledger and interpretation contract (`claims.csv`, `value-bindings.csv`, `estimands.md`) for any newly registered verified comparators or relaxed style rules, re-attach inline Pandoc claim-binding spans (`[value]{.Cxx}`), and build/verify with **`makedoc`** (`make manuscript-check`, `make manuscript-build`, exact DOCX word count and visual PDF inspection).
-- **`living-paper` division of labour (after `main.md` settles):**
-  - **Fresh primary writer + lead scientist** handle human-facing products: the journal article (`main.md` + `figures.md`) and, when needed, the two-page plain-language **brief** (`brief.md`, composed fresh with `sci-draft` Light mode / `brief-craft.md`, checked with `draft_check.py --brief` and `makedoc` for two-page fit).
-  - **The three scientists** handle machine-facing and audit products: updating and independently verifying the **agent-first guide (`for-agents.md`)**, aligning `supplement.md` cross-references/figure numbers, auditing the claims ledger across all products, and verifying the finished `brief.md`'s headline prose, comparisons, and table headings against the settled evidence before sign-off.
-- Do not let speculative polish defer collaborator review or release indefinitely.
-- **Post-pilot archive & cleanup:** Once the manuscript lands on its upstream repository, package the temporary `~/{codex,claude,gemini,writer}/<slug>` workspaces into one minimal lossless `.zip` with `scripts/archive-pilot-clones.sh --base-repo <upstream-repo> --delete-sources` (subtracting shared upstream Git objects and verifying with `git fsck`), and prune regenerable staging folders in `projects/<slug>/work/` (`docs/operating-notes.md` §7).
+Execute the `living-paper` products in order against one shared `claims.csv` ledger:
+
+1. **Article (`main.md` + `figures.md`) first:** Restore the project’s figure insertion points, caption files and bibliography convention where needed. Move the A4-audited manuscript back into the scientific repository, update or stamp the claims ledger and interpretation contract (`claims.csv`, `value-bindings.csv`, `estimands.md`), re-attach inline Pandoc claim-binding spans (`[value]{.Cxx}`), and build/verify with **`makedoc`** (`make -C manuscript check`, `make -C manuscript`, checking for missing/duplicated displays, captions, citations, or References headings, exact DOCX word count, and visual PDF inspection).
+2. **Supplement (`supplement.md`) and replication guide (`for-agents.md`) next (scientists):** Assign the three scientists to align `supplement.md` cross-references/figure numbers and write or extend `for-agents.md` (cold-start replication commands without conversation history, independently verified against the locked scripts and `claims.csv`).
+3. **Plain-language brief (`brief.md`, ≤ 2 A4 pages) composed fresh:** Commission the **fresh primary writer** to compose `brief.md` from scratch using `sci-draft` Light mode (`brief-craft.md` + `draft_check.py --brief`) from the settled Claim Index — never by shrinking the Abstract — optionally reviewed via fresh-context `sci-edit`, then audited by the scientists for headline accuracy, comparisons, and table headings, and verified by `makedoc` for strict two-page A4 fit.
+4. **Release snapshot & cleanup:** Run final `make -C manuscript check` and visual PDF checks across all products, update `CITATION.cff`, and deposit a Zenodo snapshot upon lead-scientist sign-off. Do not let speculative polish defer collaborator review or release indefinitely. Once landed upstream, package the temporary `~/{codex,claude,gemini,writer}/<slug>` workspaces into one minimal lossless `.zip` with `scripts/archive-pilot-clones.sh --base-repo <upstream-repo> --delete-sources` (subtracting shared upstream Git objects and verifying with `git fsck`), and prune regenerable staging folders in `projects/<slug>/work/` (`docs/operating-notes.md` §7).

@@ -43,7 +43,17 @@ Compare the three independent rebase conceptions before shared deliberation, the
 - **Adjudicate on evidence, not consensus:** Independently reproduce every claimed blocker on disk. Separate **scientific/design integration** from **code integration**: choosing one clean maintained backbone and harvesting specific verified fixes from peers beats merging three architectures.
 - **Single-builder hardening + short diff audit (B4–B5):** Export the winning backbone to a fresh remote-free integration clone, commission one builder (e.g., the larger-allocation family) to execute the verified blocker/harvest checklist with full tests, then run a short read-only `GO / FIX-FIRST` diff audit by the winning-design family before landing onto the upstream repository via a history-preserving PR (letting live CI verify all target platforms).
 - **Optional post-validation distillation (between B4 and B5, only if warranted):** Because Track B already strips legacy baggage in B1–B2, skip distillation when the converged codebase is already lean. When a major milestone or multi-cycle build has accrued accidental complexity, run one bounded [distillation pass](../prompts/distillation.md) against the locked B4 test/output oracle before the B5 legibility and diff audit (`docs/operating-notes.md` §0).
-- **Optional final communication:** Only if and when the lead scientist explicitly triggers a manuscript, stage a dedicated fresh-writer workspace (`~/writer/<slug>` via `scripts/stage-writer-workspace.sh`) and compose afresh from adjudicated evidence (see [Track A](A-manuscript-rescue.md) Stage 3–4).
+## Evidence accretion & optional `living-paper` handoff (Track B → Track A)
+
+- **Accrete evidence, not manuscript prose during B1–B5:** Do not maintain a rolling draft manuscript while code, APIs, or models are still changing — accretive prose goes stale and anchors later writing. Instead, let the structured `living-paper` evidence backbone accrete cleanly alongside converged milestones:
+  - Keep `estimands.md` (or Charter scope bounds) explicit as definitions settle.
+  - Record verified empirical/benchmark findings in `claims.csv` (`provisional` in Stage B2/B4 → upgraded to `supported` after independent Stage B3/B5 verification, with exact reproducing commands and limits).
+  - Accumulate compact summary CSVs, deterministic figure scripts, and verified DOIs in a starter `refs.yaml` as primary sources are used.
+  - For tool-first packages, maintain an operational `docs/for-agents.md` usage/replication guide (which later extends directly into the paper's `for-agents.md`). If the repository inherited an old half-written manuscript, leave it untouched during B2–B4 and treat it as **A-Rescue** if resurrected later.
+- **When the lead scientist triggers a `living-paper` trio (after B4/B5):**
+  1. Bootstrap the `living-paper` scaffold (`init_paper.py`), stamp verified `claims.csv` entries against the locked Track B commit (`uv run tools/claims.py stamp ...`), and confirm `estimands.md` and `refs.yaml` (making Track A Stage A0 near-trivial).
+  2. Hand off to **[Track A (`A-Fresh`)](A-manuscript-rescue.md)** using **Standard `A-Fresh`** (`A1 → A1.5 → A2 → A3 → A4 → A5`) for full research/methods articles, or **Fast-track `A-Fresh`** (`A1.5 → A3a → A3b → Scrivmark → A4 → A5`) for concise Software Notes whose spine and 3–4 displays are already settled.
+  3. Complete the full `living-paper` trio in [Track A Stage A5](A-manuscript-rescue.md#stage-a5--integration-makedoc-build-and-living-paper-trio): `main.md` + `figures.md` → `supplement.md` + `for-agents.md` → fresh two-page `brief.md` → `makedoc` checks, `CITATION.cff`, and Zenodo DOI.
 
 ## Post-pilot reflection & workspace cleanup
 

@@ -1,6 +1,8 @@
-# Track D: Open-source game development (Rebase & Greenfield)
+# Track D: Open-source game development (Rebase, Greenfield & Phased Cycles)
 
-**Use when:** Developing or rebasing a small-to-medium open-source game using independent frontier-model developers—either **D-Rebase** (picking up a half-finished prototype or stalled repo with prior agent baggage, analogous to Track B) or **D-Greenfield** (building a fresh game concept from a bare workspace, analogous to Track C).
+**Use when:** Developing, rebasing, or extending a small-to-medium open-source game using independent frontier-model developers:
+- **Cycle 1 — Foundation (`D-Rebase` or `D-Greenfield`):** Rebase a half-finished prototype (analogous to Track B Cycle 1) or build a fresh concept from a bare workspace (analogous to Track C), locking the engine/content contract and initial playable proof slice.
+- **Cycle N (`N ≥ 2`) — Phased Extension:** Add new chapters, cartridges, mechanics, UI/UX refinements, or platform capabilities as **strictly additive stamped cycles** on top of the locked engine contract and save-file compatibility fixtures (following [`docs/operating-notes.md` §8](../docs/operating-notes.md#8-multi-cycle-phased-programmes-tracks-b-c--d)). Focused art drops or minor polish passes between major cycles can run as a lightweight 1-builder + 1-auditor pass rather than a full 3-developer cycle.
 
 **Roles:**
 - **Founder / Vision Lead** (human): sets the player fantasy, creative taste, and final calls—and plays the Stage 2 builds directly (5–10 minutes each) as an active-learning "human oracle".
@@ -19,12 +21,13 @@
 ## Stage 1 — Curated baseline & independent game conception (D1)
 
 1. The Founder supplies the North Star (the player fantasy and feel), any reference inspirations or source texts, known pain points, and scope bounds.
-2. Build single-commit, remote-free clones using `scripts/build-isolated-clones.sh --workflow D`:
-   - **D-Rebase:** pass `--source-repo` and `--manifest` keeping active code, tests, core design docs, and existing assets while stripping `git log`, `origin`, `HANDOVER.md`, stale check/build dumps, and legacy agent roadmaps so developers judge the game on its merits.
-   - **D-Greenfield:** omit `--source-repo`/`--manifest` to start from a bare workspace with `INPUT.md`.
-   - Pass `--resources-dir ~/shared/<slug>` to attach shared read-only reference texts, public-domain books, or shared art pools under gitignored `resources/`.
-3. Issue [D1-game-conception.md](../prompts/D1-game-conception.md) independently to all three developers (`output/ASSIGNMENT-D1.md`).
-4. Ask for a frank critique against the North Star (what works vs. dead weight), 2–3 genuinely distinct architectural/creative directions with one recommendation, engine/content contract design, minimum playable milestone vs. stretch goals, art/presentation strategy, and playability/verification gates. No coding, installs, or edits during D1.
+2. Build fresh single-commit, remote-free clones using `scripts/build-isolated-clones.sh --workflow D` (never reuse dirty clones across cycles):
+   - **Cycle 1 `D-Rebase`:** pass `--source-repo` and `--manifest` keeping active code, tests, core design docs, and existing assets while stripping `git log`, `origin`, `HANDOVER.md`, stale check/build dumps, and legacy agent roadmaps so developers judge the game on its merits.
+   - **Cycle 1 `D-Greenfield`:** omit `--source-repo`/`--manifest` to start from a bare workspace with `INPUT.md`.
+   - **Cycle N (Additive Tranche):** build from the stamped Cycle `N−1` release tag and include **frozen Cycle `N−1` save-file / cartridge compatibility fixtures** so non-regression is tested mechanically.
+   - Pass `--resources-dir ~/shared/<slug>` to attach shared read-only reference texts, public-domain books, or shared art pools under gitignored `resources/` (persisted across cycles).
+3. Issue [D1-game-conception.md](../prompts/D1-game-conception.md) independently to all three developers (`output/ASSIGNMENT-D1.md`), declaring explicitly whether this cycle is **Cycle 1 (Rebase / Greenfield)** or **Cycle N (Additive Extension on locked engine contract)**.
+4. Ask for: *(Cycle 1)* a frank critique against the North Star, 2–3 genuinely distinct architectural/creative directions with one recommendation, engine/content contract design, minimum playable milestone vs. stretch goals, art/presentation strategy, and playability/verification gates; *(Cycle N)* clean design of the new content/mechanics tranche *inside* the locked engine contract and save/cartridge compatibility invariants, new playability/E2E gates, and explicit scope fence. No coding, installs, or edits during D1.
 
 ## After D1 — Creative & Technical Pillar Charter + 1-minute gut-check
 
@@ -56,4 +59,4 @@ Give the Founder a **1-minute plain-English gut-check** (*"what the developers a
 - **D4 hardening sprint:** Export the chosen backbone to a fresh remote-free integration clone (`~/codex/<slug>-integration` or equivalent) to fix verified blockers, harvest targeted peer wins, and integrate any dedicated room-art or prose-polish pass cleanly.
 - **Optional post-hardening distillation (only if warranted):** If multi-round iteration left dead scaffolding, redundant state plumbing, or bloated modules, run one bounded [distillation pass](../prompts/distillation.md) gated against the locked test suite, golden paths, and playfeel before D5 (`docs/operating-notes.md` §0).
 - **D5 brief diff audit:** Have the winning-backbone family run a short read-only `GO / FIX-FIRST` audit over the final diff plus a quick live playcheck.
-- **Land, release & archive:** Merge cleanly onto the upstream repository (e.g., history-preserving PR, green CI, optional GitHub Pages playable demo), update `projects/<slug>/STATE.md` with a short retrospective, pack temporary clones into one minimal lossless `.zip` via `scripts/archive-pilot-clones.sh --base-repo <upstream-repo> --delete-sources` (subtracting shared upstream code/art objects and verifying with `git fsck`), and prune regenerable staging folders in `projects/<slug>/work/` (`docs/operating-notes.md` §7).
+- **Stamp, release, archive & next-cycle gate:** Merge cleanly onto the upstream repository (history-preserving PR, green CI, annotated tag, optional GitHub Pages playable demo), export any Cycle `N` save/cartridge compatibility fixtures needed for Cycle `N+1`, update `projects/<slug>/STATE.md` with a short retrospective, pack temporary clones into one minimal lossless `.zip` via `scripts/archive-pilot-clones.sh --base-repo <upstream-repo> --delete-sources`, and prune regenerable staging folders (`docs/operating-notes.md` §7–§8). Then choose at the **cycle-boundary gate**: ship/pause, run a lightweight art/polish drop, run optional distillation, or lock the next Cycle Charter from a fresh baseline.

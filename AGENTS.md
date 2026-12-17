@@ -8,9 +8,10 @@ bounds, falsifiable checks and audience. Leave methods open. See section 0 of th
 
 - A (rescue or fresh) communicates completed science. Flag material gaps
   without reopening the analysis.
-- B rebases a partial project from a curated baseline. C starts from a
-  question with room for a negative result. Papers in either require a
-  decision by the lead scientist.
+- B rebases a partial project or runs phased additive cycles from a stamped
+  baseline (including Phase 2+ of C). C starts Cycle 1 from a bare question with
+  room for a negative result. Papers in either accrete evidence and hand off to
+  A on decision by the lead scientist.
 - D uses a creative and technical charter. Separate shared art from isolated
   builds. Include visual inspection, founder playtesting, blind play and code
   audit alongside automated checks.

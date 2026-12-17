@@ -3,7 +3,8 @@
 ## Inputs supplied by the Producer
 
 - **Creative & Technical Pillar Charter:** `output/CHARTER.md` (read in full before writing code)
-- **Baseline workspace:** Your isolated, remote-free clone at `[baseline commit]` (clean on `main`; read-only shared texts/assets in `resources/` if present)
+- **Cycle mode:** `[Cycle 1 (D-Rebase / D-Greenfield) | Cycle N (vX.Y.0 — Strictly additive tranche preserving engine contract & Cycle N−1 save/cartridge compatibility)]`
+- **Baseline workspace:** Your isolated, remote-free clone at `[baseline commit]` (clean on `main`; read-only shared texts/assets in `resources/` and any frozen Cycle `N−1` compatibility fixtures if present)
 - **Primary deliverables:**
   1. Runnable, verified browser build committed cleanly on local `main`
   2. Passing automated test suite (unit, contract/portability, golden-path/integration, and E2E where specified)
@@ -15,7 +16,7 @@ Execute **Stage 2** of `output/CHARTER.md` autonomously inside this isolated wor
 
 ### Required build sequence
 
-1. **Pre-flight & baseline check:** Verify the local toolchain and confirm baseline tests/build before refactoring (or verify initial scaffolding for D-Greenfield).
+1. **Pre-flight & baseline check:** Verify the local toolchain and confirm baseline tests/build before editing (or initial scaffolding for Cycle 1 D-Greenfield). In **Cycle N**, verify all existing cartridges and frozen Cycle `N−1` save/compatibility fixtures remain green throughout.
 2. **Design for playability, not just green tests:** Treat automated tests and golden paths as the floor. Exercise your own build interactively (headless or via browser/Playwright) with natural, off-path inputs and inspect rendered views at both desktop and compact viewports so layout, readability, pacing, and feedback genuinely feel right.
 3. **Pass all hard gates:** Satisfy typecheck, unit/contract tests, production build + bundle-size hygiene, zero console/runtime errors, save/load round-trips, and clean `git status` (no untracked build clutter).
 4. **Commit and report:** Commit cleanly on local `main` and write `output/D2-report.md` with exact launch commands, verified test/build metrics, key architectural/design choices, and honest limitations or rough edges.

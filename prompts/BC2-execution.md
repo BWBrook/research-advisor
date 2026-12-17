@@ -3,7 +3,8 @@
 ## Inputs supplied by the adviser
 
 - **Common Charter:** `output/CHARTER.md` (read in full before writing code or running analyses)
-- **Baseline workspace:** Your isolated, remote-free clone at `[baseline commit]` (clean on `main`; read-only shared data/PDFs in `resources/` if present)
+- **Cycle mode:** `[Cycle 1 (Rebase / Tabula Rasa) | Cycle N (vX.Y.0 — Strictly additive tranche on locked foundation)]`
+- **Baseline workspace:** Your isolated, remote-free clone at `[baseline commit]` (clean on `main`; read-only shared data/PDFs in `resources/` and any frozen Cycle `N−1` compatibility/replay fixtures in `[path or none]`)
 - **Primary deliverables:**
   1. Verified code/package/analysis implementation committed cleanly on local `main`
   2. Pre-registered study/benchmark design (where applicable) + reproducible scripts and compact machine-readable tables/figures under `output/`
@@ -16,8 +17,9 @@ Execute **Stage 2** of `output/CHARTER.md` autonomously inside this isolated wor
 ### Required epistemic sequence
 
 1. **Baseline or pre-flight check first:**
-   - *Track B (rebase):* Measure and record the unmodified baseline's runtime, memory and test state before refactoring.
-   - *Track C (tabula-rasa):* Verify input data schemas/integrity and build your analytical/synthetic verification oracles before production runs.
+   - *Track B (Cycle 1 rebase):* Measure and record the unmodified baseline's runtime, memory and test state before refactoring.
+   - *Track B (Cycle N additive tranche):* Confirm the unmodified baseline tests and all frozen Cycle `N−1` compatibility/regression fixtures pass before adding new code, and preserve locked APIs/schemas/prior-phase baseline claims intact.
+   - *Track C (Cycle 1 tabula-rasa):* Verify input data schemas/integrity and build your analytical/synthetic verification oracles before production runs.
 2. **Lock design before production runs:** Commit your pre-registered factor matrix, hypotheses/estimands, provenance, precision targets and falsification checks on local `main` *before* executing heavy runs.
 3. **Build, verify and pass all hard gates:** Satisfy all correctness oracles, package/build checks and scaling/memory gates cleanly (measuring full parent + worker process-tree memory, not parent-only RSS).
 4. **Commit and report:** Commit cleanly on local `main`, save compact evidence under `output/`, and write `output/[B2|C2]-report.md` linking every quantitative claim to its reproducing script and output path.

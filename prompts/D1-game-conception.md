@@ -1,23 +1,26 @@
-# Independent Game Conception & Rebase — `[Project]` (Track D, Round D1)
+# Independent Game Conception — `[Project]` (Track D, `[Cycle 1 Rebase/Greenfield | Cycle N (vX.Y.0) Additive Tranche]`, Round D1)
 
 ## Inputs supplied by the Producer
 
-- Founder's North Star, creative vision, motivation, and scope questions: `INPUT.md` (read in full first)
-- Curated single-commit baseline repository: this isolated, remote-free workspace at `[baseline commit]` *(or bare tabula-rasa workspace for D-Greenfield)*
-- Shared read-only references / source texts / asset pool: `[resources/ path, or none]`
+- Cycle mode: `[Cycle 1 — D-Rebase / D-Greenfield (architecture open) | Cycle N (vX.Y.0) — Strictly additive content/mechanics tranche on locked engine contract & save-file compatibility]`
+- Founder's North Star, creative vision, cycle scope, and constraints: `INPUT.md` (read in full first)
+- Curated single-commit baseline repository: this isolated, remote-free workspace at `[baseline commit]` *(or bare tabula-rasa workspace for Cycle 1 D-Greenfield)*
+- Shared read-only references / source texts / asset pool (and frozen Cycle `N−1` save/cartridge fixtures if Cycle N): `[resources/ path, or none]`
 - Save your conception brief directly to: `output/D1-conception.md`
 
 ## Assignment
 
-Act as an independent **Senior Game Developer** inspecting this project against the Founder's North Star. Your job is to propose the strongest, cleanest, most genuinely playable game architecture and milestone plan this project can support—**not** to rubber-stamp inherited dependencies, UI layouts, or legacy roadmaps. Challenge existing engine choices, libraries, content contracts, presentation, and scope wherever direct inspection warrants.
+Act as an independent **Senior Game Developer** inspecting this project against the Founder's North Star.
+- **If Cycle 1 (D-Rebase or D-Greenfield):** Propose the strongest, cleanest, most genuinely playable game architecture and milestone plan — **not** rubber-stamping inherited dependencies, UI layouts, or legacy roadmaps.
+- **If Cycle N (Additive Tranche):** Respect the locked engine/content contract, existing cartridges, and save-file compatibility (do **not** propose a ground-up engine rewrite unless a specific fatal defect is proved). Focus on designing the new content, mechanics, or UX tranche cleanly inside the established spine.
 
 Address:
 
-1. **Frank diagnostic vs. the North Star:** *(For D-Rebase)* What in the inherited codebase is genuinely strong and worth keeping vs. what is dead weight, misfit for the player fantasy, or structurally blocking the vision? *(For D-Greenfield)* What are the core mechanical, architectural, and player-experience challenges hidden inside the concept?
-2. **2–3 genuinely distinct design & architecture directions (and one recommendation):** Lay out concrete strategic options—not cosmetic variants—specifying what you would keep, cut, simplify, or rebuild (rendering/UI stack, core simulation/parser/systems, engine-vs-content contract, and playable proof scope), and recommend the strongest path.
-3. **Engine / content contract & extensibility:** How should engine code stay cleanly decoupled from authored game content (stories, levels, rules, art, audio) so new content drops in cleanly without hacking internals?
-4. **Minimum shippable playable milestone vs. stretch goals:** Define the tightest complete, genuinely enjoyable browser-playable release worth putting in front of players, cleanly separated from optional stretch goals that must not delay shipping.
-5. **Art, presentation & verification/playability gates:** How should visual presentation and missing art be handled cleanly across a shared asset pool + deterministic/procedural fallbacks? What automated tests, contract checks, bundle/runtime budgets, visual checks, and blind playtest criteria prove the game is rock-solid and fun?
+1. **Diagnostic vs. the North Star:** *(Cycle 1 D-Rebase)* What in the inherited codebase is strong vs. dead weight or structurally blocking the vision? *(Cycle 1 D-Greenfield)* What are the core mechanical, architectural, and UX challenges hidden in the concept? *(Cycle N)* Which engine contracts, existing cartridges, and save formats must remain unbroken, and what clean extension seams does the new tranche need?
+2. **2–3 genuinely distinct design directions (and one recommendation):** Lay out concrete strategic options — *(Cycle 1)* rendering/UI stack, core simulation/systems, engine-vs-content contract, and initial proof scope; *(Cycle N)* distinct content, mechanics, or UX designs within the locked engine — and recommend the strongest path.
+3. **Engine / content contract & compatibility:** *(Cycle 1)* How should engine code stay cleanly decoupled from authored content? *(Cycle N)* How will the new tranche preserve zero-leak engine/content separation and mechanical compatibility with Cycle `N−1` saves and cartridges?
+4. **Minimum shippable cycle milestone vs. stretch goals:** Define the tightest complete, genuinely enjoyable browser-playable release worth putting in front of players for this cycle, cleanly separated from later-cycle or stretch items.
+5. **Art, presentation & verification/playability gates:** How should visual presentation and missing art be handled cleanly across the shared asset pool + deterministic/procedural fallbacks? What automated tests, contract/compatibility checks, bundle/runtime budgets, visual checks, and blind playtest criteria prove this cycle is rock-solid and fun?
 
 Be explicit about what is verified directly from the workspace and `resources/`, what is assumed, and what risks could break playability or scope.
 

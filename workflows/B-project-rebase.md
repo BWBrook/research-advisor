@@ -1,17 +1,21 @@
-# Track B: Project rebase & completion
+# Track B: Project rebase & phased development
 
-**Use when:** Picking up a partially built, stalled, or sprawling repository (existing code, models, analyses, tests, or exploratory notebooks—often carrying prior AI-agent roadmaps or sunk-cost architecture) that needs critical rebasing, independent autonomous rebuild/execution, evidence-led adjudication and—only if explicitly triggered by the lead scientist—final communication.
+**Use when:** Picking up a partially built, stalled, or sprawling repository (**Cycle 1 — Rebase & Foundation**), OR extending an already-stamped codebase, scientific tool, or research programme through **versioned, additive milestone tranches** (**Cycle N — Additive Extension**, including Phase 2+ of a project that started in [Track C](C-tabula-rasa.md)).
 
-**Track boundaries:** Do **not** import Track A's science-complete assumption here, and do not use Track B to reopen a Track A manuscript rescue. If you are starting from a bare (or nearly bare) repository with an idea and no prior code or ideation, use [Track C: Tabula-rasa research](C-tabula-rasa.md).
+**Multi-cycle default:** Expect Track B projects to progress across stamped cycles (`v1.0 → v1.1 → v1.2` or Phase 1 → Phase 2 → Phase 3) following [`docs/operating-notes.md` §8](../docs/operating-notes.md#8-multi-cycle-phased-programmes-tracks-b-c--d). Keep Cycle 1 open to architectural redesign, lock the core spine and compatibility invariants for Cycle N (unless an explicit breaking major cycle is authorised), and use lightweight **1-builder + 1-auditor** passes for maintenance patches or focused UX polish between heavy 3-scientist cycles.
+
+**Track boundaries:** Do **not** import Track A's science-complete assumption here, and do not use Track B to reopen a Track A manuscript rescue. If you are starting from a bare (or nearly bare) repository with an idea and no prior code or ideation, start Cycle 1 in [Track C: Tabula-rasa research](C-tabula-rasa.md).
 
 **Default: not paper-shaped until the lead scientist pulls the trigger.** Resist agents' reflex to turn every tool, model or analysis into a journal manuscript prematurely. Establish upfront whether the primary product is a **reusable scientific tool/package**, a **research analysis**, or a **benchmark/dataset**—keeping technical documentation thorough without forcing paper ceremony before the lead scientist chooses to write a paper.
 
-## Stage 1 — Curated baseline & independent rebase conception (B1)
+## Stage 1 — Curated baseline & independent conception (B1)
 
-1. The lead scientist supplies the existing repository, motivation, North Star, and any known pain points or constraints.
-2. Build curated single-commit, remote-free clones (`scripts/build-isolated-clones.sh --workflow B`) to strip `git log`, `origin`, stale check/build dumps, and prior agent roadmaps/handovers while keeping active code, tests, examples, data and design contracts. Stripping prior roadmaps is essential so all three scientists judge the work on its merits rather than anchoring on an earlier agent's tactical script.
-3. Issue [B1-project-rebase.md](../prompts/B1-project-rebase.md) independently to all three scientists in isolated workspaces (`~/codex/<slug>`, `~/claude/<slug>`, `~/gemini/<slug>`).
-4. Ask each for a frank diagnostic of the inherited repository: what is sound vs. over-engineered or broken, what to keep vs. delete/rewrite (no backwards compatibility unless explicitly required), 2–3 distinct rebase directions with one recommendation, the minimum defensible completed contribution, optional stretch goals, required verification oracles/gates, and conceptual or feasibility risks. Allow bounded checks of the workspace and primary sources—not unrequested coding or refactoring.
+1. The lead scientist supplies the repository (or stamped Cycle `N−1` tag), motivation, North Star, optional durable `roadmap.md`, and any known pain points or constraints.
+2. Build fresh curated single-commit, remote-free clones (`scripts/build-isolated-clones.sh --workflow B`) — never reuse dirty clones from a previous cycle. Strip `git log`, `origin`, stale check/build dumps, and prior agent handovers while keeping active code, tests, examples, data, and design contracts. For **Cycle N (`N ≥ 2`)**, also attach **frozen cross-version compatibility / regression fixtures** from Cycle `N−1` (e.g., replay bundles or locked Phase-1 baseline tables) and reuse persistent `~/shared/<slug>` read-only resources via `--resources-dir`.
+3. Issue [B1-project-rebase.md](../prompts/B1-project-rebase.md) independently to all three scientists in cycle-scoped workspaces (`~/{codex,claude,gemini}/<slug>` or `<slug>-<cycle>`), declaring explicitly whether this cycle is **Cycle 1 (Rebase / Foundation)** or **Cycle N (Strictly Additive Tranche on locked foundation)**.
+4. Ask each scientist for:
+   - **Cycle 1:** a frank diagnostic of the inherited repo (what is sound vs. dead weight, what to delete/rewrite with no backwards compatibility unless required), 2–3 distinct rebase directions with one recommendation, minimum defensible contribution vs. stretch goals, verification oracles/gates, and risks.
+   - **Cycle N:** clean design of the new tranche *within* the locked architecture and compatibility contracts (API/schema seams, edge cases, new oracles/benchmarks, non-regression checks against frozen Cycle `N−1` fixtures, and explicit scope fence). Allow bounded checks of the workspace and primary sources — no coding or refactoring in B1.
 
 ## After B1 — Compact project charter (reward & invariant design)
 
@@ -55,8 +59,9 @@ Compare the three independent rebase conceptions before shared deliberation, the
   2. Hand off to **[Track A (`A-Fresh`)](A-manuscript-rescue.md)** using **Standard `A-Fresh`** (`A1 → A1.5 → A2 → A3 → A4 → A5`) for full research/methods articles, or **Fast-track `A-Fresh`** (`A1.5 → A3a → A3b → Scrivmark → A4 → A5`) for concise Software Notes whose spine and 3–4 displays are already settled.
   3. Complete the full `living-paper` trio in [Track A Stage A5](A-manuscript-rescue.md#stage-a5--integration-makedoc-build-and-living-paper-trio): `main.md` + `figures.md` → `supplement.md` + `for-agents.md` → fresh two-page `brief.md` → `makedoc` checks, `CITATION.cff`, and Zenodo DOI.
 
-## Post-pilot reflection & workspace cleanup
+## Cycle stamp, decision gate & workspace cleanup
 
-After completion, record briefly in `projects/<slug>/STATE.md`: whether independent rebasing and fresh-session cross-critique exposed real weaknesses or better architectures, how much attention went to science/design vs. supervision, whether convergence stayed proportionate, and whether the contribution reached its audience.
+At the end of every cycle (`B5` `GO` → upstream PR merged, CI green, annotated release tag, optional Zenodo DOI):
 
-Once the rebased deliverable lands upstream (PR merged / release tagged), package all temporary pilot clones into a single minimal lossless `.zip` archive using `scripts/archive-pilot-clones.sh --base-repo <upstream-repo> --delete-sources` (subtracting every Git object already stored upstream, omitting checked-out working trees, and verifying with `git fsck --full --strict`) and prune regenerable staging folders in `projects/<slug>/work/` (`baseline/`, `b3-packet/`, `frozen-*/candidate-*`, `frozen-*/export/`, `frozen-*/*.patch`; see `docs/operating-notes.md` §7).
+1. **Stamp & clean Cycle `N`:** Export any cross-version compatibility/regression fixtures needed for the next cycle, record a short retrospective in `projects/<slug>/STATE.md` (or nested `projects/<slug>/<cycle>/STATE.md`), package temporary pilot clones into one minimal lossless `.zip` via `scripts/archive-pilot-clones.sh --base-repo <upstream-repo> --delete-sources`, and prune regenerable staging trees in `projects/<slug>/work/` (`docs/operating-notes.md` §7–§8).
+2. **Cycle-boundary decision gate:** Decide explicitly before starting another cycle: **(a) stop/ship here**, **(b) run optional post-validation distillation**, **(c) trigger Track A (`A-Fresh`)** from the accreted `living-paper` evidence backbone, or **(d) lock the next Cycle Charter** (additive minor vs. intentional breaking major, or a lightweight 1-builder + 1-auditor patch/polish release) and repeat from a fresh curated baseline.

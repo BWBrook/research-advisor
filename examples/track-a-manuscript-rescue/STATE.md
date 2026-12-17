@@ -30,7 +30,7 @@ Apples-to-apples Pandoc `--citeproc` plain-text check (baseline = `4,990` words,
 ## A3 drafting and review
 
 - Fresh writer composed unified manuscript on the IMRaD empirical-first spine using `sci-draft` (`4,560` words, Abstract `222`, 42/42 valid citations, `0` anonymity leaks, `0` stray build markup, `draft_check.py` clean, Headline Crosswalk and Cut List in `FINAL-coverage.md`).
-- After a fresh-context `sci-edit` review pass, the writer revised the text and verified zero silent drift with `scripts/diff_invariants.py`. The adviser froze the return at `ab12cd3` and verified the changes against the tables and ledger.
+- After a fresh-context `sci-edit` review pass, the writer revised the text and verified zero silent drift with `sci-edit`'s `diff_invariants.py`. The adviser froze the return at `ab12cd3` and verified the changes against the tables and ledger.
 - **Edit in Scrivmark.** Base `bc23de4` incorporates the adviser’s edits. At opening there were zero pending drafts, comments or changes. Checked the viewer for three inline figures, one inline table and a single final References section with 42 entries.
 - **Read the adviser’s review.** Opened `work/author-review/adviser-review.html` offline and checked its evidence pointers. The review identifies both versions. Local paths, viewer address and round are in ignored `local.json`.
 

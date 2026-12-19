@@ -51,7 +51,7 @@ Compare the three independent conceptions before shared deliberation. Look speci
   - Accumulate compact summary CSVs, deterministic figure scripts, and verified DOIs in a starter `refs.yaml` as primary sources are cited.
 - **When the lead scientist triggers a `living-paper` trio (after C4/C4b/C5):** Complete any optional **C4b distillation** *first* so the paper explains the distilled governing mechanism rather than exploratory scaffolding. Then:
   1. Bootstrap the `living-paper` scaffold (`init_paper.py`), stamp verified `claims.csv` entries against the locked Track C commit (`uv run tools/claims.py stamp ...`), and confirm `estimands.md` and `refs.yaml`.
-  2. Hand off to **[Track A (`A-Fresh`)](A-manuscript-rescue.md)** using **Standard `A-Fresh`** (`A1 → A1.5 → A2 → A3 → A4 → A5`) for empirical, simulation, or theoretical articles, or **Fast-track `A-Fresh`** (`A1.5 → A3a → A3b → Scrivmark → A4 → A5`) only when a short note's spine and displays are already settled.
+  2. Hand off to **[Track A (`A-Fresh`)](A-manuscript-rescue.md)** using **Standard `A-Fresh`** (`A1 → A1.5 → A2 → A3a → A3b → A3c → author review → A4 → A5`) for empirical, simulation, or theoretical articles, or **Fast-track `A-Fresh`** (`A1.5 → A3a → A3b → A3c → author review → A4 → A5`) only when a short note's spine and displays are already settled.
   3. Complete the full `living-paper` trio in [Track A Stage A5](A-manuscript-rescue.md#stage-a5--integration-makedoc-build-and-living-paper-trio): `main.md` + `figures.md` → `supplement.md` + `for-agents.md` → fresh two-page `brief.md` → `makedoc` checks, `CITATION.cff`, and Zenodo DOI.
 
 ## Cycle 1 stamp, decision gate & workspace cleanup

@@ -6,7 +6,7 @@ lang: en-AU
 
 **Recommendation.** Proceed to the lead author’s read. The revised Results now explain the empirical comparison before using the simulations to explore its limits.
 
-This assessment compares the writer’s frozen A3b return (`ab12cd3`) with the opening Scrivmark text (`bc23de4`). The edits below are already incorporated. Record any further changes in Scrivmark.
+The writer’s frozen A3b return (`ab12cd3`) became the assembled reading copy (`af12ef4`) for three independent copy-editors. The clean Scrivmark manuscript (`bc23de4`) incorporates the accepted edits below. Record further changes there.
 
 ## What changed and why
 
@@ -15,6 +15,7 @@ This assessment compares the writer’s frozen A3b return (`ab12cd3`) with the o
 | Abstract and Figure 1 | Changed “mean absolute contrast” to “magnitude of the mean contrast”. The calculation averages signed contrasts before taking the absolute value. Opposite signs can cancel. See claim C07 and the Figure 1 legend. |
 | Results, Table 1 | Restored the comparator rate and its denominator from the comparator row of `summary_rates.csv`. This makes the two rates directly interpretable. |
 | Figure 3 | Matched the caption to the simulation series labels and placed it beside the first discussion of those series. |
+| Discussion | A copy-editor suggested shortening “sampled sites” to “sites”. I retained “sampled” because the data constrain the inference to those sites. |
 
 ## What I checked
 

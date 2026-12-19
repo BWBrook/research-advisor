@@ -31,8 +31,9 @@ Apples-to-apples Pandoc `--citeproc` plain-text check (baseline = `4,990` words,
 
 - Fresh writer composed unified manuscript on the IMRaD empirical-first spine using `sci-draft` (`4,560` words, Abstract `222`, 42/42 valid citations, `0` anonymity leaks, `0` stray build markup, `draft_check.py` clean, Headline Crosswalk and Cut List in `FINAL-coverage.md`).
 - After a fresh-context `sci-edit` review pass, the writer revised the text and verified zero silent drift with `sci-edit`'s `diff_invariants.py`. The adviser froze the return at `ab12cd3` and verified the changes against the tables and ledger.
-- **Edit in Scrivmark.** Base `bc23de4` incorporates the adviser’s edits. At opening there were zero pending drafts, comments or changes. Checked the viewer for three inline figures, one inline table and a single final References section with 42 entries.
-- **Read the adviser’s review.** Opened `work/author-review/adviser-review.html` offline and checked its evidence pointers. The review identifies both versions. Local paths, viewer address and round are in ignored `local.json`.
+- **A3c.** The lead scientist chose one model per family. Fresh sessions copy-edited only the assembled article “Sampling bias in site surveys” (assembly `ad12ea5`, `text/article.md`, SHA-256 `d8a7…09ef`, abbreviated here). All three open and returned rounds matched packet `af12ef4`. Archived the returns and checked the combined diff. Kept the simpler Figure 3 caption and declined a change from “sampled sites” to “sites”.
+- **Edit in Scrivmark.** Base `bc23de4` incorporates the adjudicated edits. At opening there were zero pending drafts, comments or changes. Checked the viewer for three inline figures, one inline table and a single final References section with 42 entries.
+- **Read the adviser’s review.** Opened `work/author-review/adviser-review.html` offline and checked its evidence pointers. The review identifies the frozen return, editor packet and author base. Each editor’s model, workspace and round are in ignored `local.json`, separate from the author’s round and viewer address.
 
 ## Next action
 

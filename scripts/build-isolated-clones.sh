@@ -105,6 +105,7 @@ build_baseline() {
     cat > "$BASELINE_DIR/.gitignore" <<'EOF'
 /output/
 /resources/
+/.scrivmark/
 .DS_Store
 EOF
 
@@ -120,6 +121,7 @@ This is a curated, single-commit baseline exported from \`$PROJECT@$short_sha\` 
 - Work independently. Do not read or consult other scientists' workspaces, branches or reports.
 - **Do not query the Correspondence Board** (via MCP or otherwise), read prior chat transcripts, inspect the parent repository, or rely on prior project memory about this study.
 - During conception (A1), do not edit repository files; write only your assessment to \`output/\`.
+- During copy-editing (A3c), use only the assigned Scrivmark round and files in \`INPUT.md\`. Stop on a version mismatch. Never seek another manuscript.
 - If \`resources/\` is present, treat its files as read-only reference material (e.g. paper PDFs or frozen data); never modify or commit them.
 EOF
 

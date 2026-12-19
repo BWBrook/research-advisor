@@ -56,7 +56,7 @@ Compare the three independent rebase conceptions before shared deliberation, the
   - For tool-first packages, maintain an operational `docs/for-agents.md` usage/replication guide (which later extends directly into the paper's `for-agents.md`). If the repository inherited an old half-written manuscript, leave it untouched during B2–B4 and treat it as **A-Rescue** if resurrected later.
 - **When the lead scientist triggers a `living-paper` trio (after B4/B5):**
   1. Bootstrap the `living-paper` scaffold (`init_paper.py`), stamp verified `claims.csv` entries against the locked Track B commit (`uv run tools/claims.py stamp ...`), and confirm `estimands.md` and `refs.yaml` (making Track A Stage A0 near-trivial).
-  2. Hand off to **[Track A (`A-Fresh`)](A-manuscript-rescue.md)** using **Standard `A-Fresh`** (`A1 → A1.5 → A2 → A3 → A4 → A5`) for full research/methods articles, or **Fast-track `A-Fresh`** (`A1.5 → A3a → A3b → Scrivmark → A4 → A5`) for concise Software Notes whose spine and 3–4 displays are already settled.
+  2. Hand off to **[Track A (`A-Fresh`)](A-manuscript-rescue.md)** using **Standard `A-Fresh`** (`A1 → A1.5 → A2 → A3a → A3b → A3c → author review → A4 → A5`) for full research/methods articles, or **Fast-track `A-Fresh`** (`A1.5 → A3a → A3b → A3c → author review → A4 → A5`) for concise Software Notes whose spine and 3–4 displays are already settled.
   3. Complete the full `living-paper` trio in [Track A Stage A5](A-manuscript-rescue.md#stage-a5--integration-makedoc-build-and-living-paper-trio): `main.md` + `figures.md` → `supplement.md` + `for-agents.md` → fresh two-page `brief.md` → `makedoc` checks, `CITATION.cff`, and Zenodo DOI.
 
 ## Cycle stamp, decision gate & workspace cleanup

@@ -7,7 +7,8 @@ Only the opening assignments are kept as templates. The workflow is adaptive: re
 | [adviser-start.md](adviser-start.md) | Continuing local adviser | First launch or a fresh adviser session for `projects/<slug>/`. |
 | [A1-editorial-reconnaissance.md](A1-editorial-reconnaissance.md) | Each of the three independent scientists | Track A Stage 1 (`A-Rescue` or `A-Fresh`), after building the curated baseline and `INPUT.md`. |
 | [A2-fresh-draft.md](A2-fresh-draft.md) | Each of the three independent scientists | Track A Stage 2 (`A-Rescue` or `A-Fresh`), after comparing A1 conceptions (and locking A1.5 displays/bib for `A-Fresh`). |
-| [A3-primary-writer.md](A3-primary-writer.md) | Fresh primary writer (`~/writer/<slug>`) | Track A drafting and fresh-context editorial review. The adviser then prepares the [clean Scrivmark copy and separate assessment](../workflows/A-manuscript-rescue.md#lead-author-review). |
+| [A3-primary-writer.md](A3-primary-writer.md) | Fresh primary writer (`~/writer/<slug>`) | A3a drafting and A3b editorial revision before freezing the text for A3c. |
+| [A3c-copy-editor.md](A3c-copy-editor.md) | Fresh readers chosen by the lead scientist | Independent tracked copy-edits of the [same checked article](../docs/operating-notes.md#track-a-copy-edit) and any in-scope brief before the [clean author handover](../workflows/A-manuscript-rescue.md#lead-author-review). |
 | [A4-fidelity-audit.md](A4-fidelity-audit.md) | Three independent scientists | Track A Stage 4, read-only scientific accuracy, numerical, estimand, caption, and Cut List audit (no style pass). |
 | [B1-project-rebase.md](B1-project-rebase.md) | Each of the three independent scientists | Track B Stage 1 (Cycle 1 rebase or Cycle N additive tranche), after curating remote-free single-commit clones. |
 | [C1-tabula-rasa-conception.md](C1-tabula-rasa-conception.md) | Each of the three independent scientists | Track C Stage 1 (Cycle 1 only), from bare (or nearly bare) tabula-rasa workspaces with `INPUT.md` and optional `resources/`. |
@@ -19,7 +20,7 @@ Only the opening assignments are kept as templates. The workflow is adaptive: re
 | [BCD45-hardening-and-audit.md](BCD45-hardening-and-audit.md) | Stage 4 builder; then fresh Stage 5 auditor | Tracks B, C & D convergence: single-builder hardening/harvest sprint (Part 1) + read-only `GO / FIX-FIRST` diff audit (Part 2). |
 | [distillation.md](distillation.md) | One builder + short legibility audit (or parallel trio for Track C theory/models) | Optional post-validation distillation pass on Tracks B, C or D against a locked verified oracle (`docs/operating-notes.md` §0). |
 
-Render one launch copy per scientist under gitignored `projects/<slug>/work/` and copy each scientist's own prompt into its isolated workspace at `output/ASSIGNMENT-<round>.md` for clean desktop-app or CLI launch. Keep substantive wording and inputs identical across all three; only workspace and output paths differ.
+Render one launch copy per scientist under gitignored `projects/<slug>/work/` and copy each scientist's own prompt into its isolated workspace at `output/ASSIGNMENT-<round>.md` for clean desktop-app or CLI launch. Keep substantive wording and inputs identical. Personalise paths, reviewer identity and round details only.
 
 Never give scientists this entire adviser repository as their starting context—its archive and comparisons could anchor them or expose peer candidates.
 

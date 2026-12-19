@@ -147,15 +147,16 @@ Keep submissions frozen before comparison or review. Never rely on a scientist's
 **Skip redundant intermediate cross-critique when a direct adviser audit suffices.** If the drafts are heading into a fresh primary writer session (`~/writer/<slug>`), asking the three scientists to cross-critique each other's intermediate drafts burns attention on prose you are about to replace. Reserve the three scientists' critical pass for a **final scientific-fidelity audit** of the primary writer's unified manuscript. In Tracks B and C (project rebase or tabula-rasa research), by contrast, **fresh-session, read-only Stage 3 cross-critique** over a self-contained frozen `output/[b3|c3]-packet/` (with adviser-verified build, test/oracle, and uniform parent+worker process-tree RSS benchmarks) has exceptionally high ROI: starting brand-new chat threads eliminates compacted Stage 2 logs and defensive attachment, and independent model families routinely catch unique release-blocking bugs or methodological flaws the others miss.
 
 **Default finishing toolchain for Track A manuscripts (`sci-draft`, `sci-edit`, `scrivmark`, `makedoc`):**
-- **Drafting and editorial review.** Keep `sci-draft` optional (Light mode) in A2 and skip `sci-edit` on intermediate drafts. At A3a the primary writer uses `sci-draft` (Full mode) and `sci-draft`'s `draft_check.py`, routing the Headline Crosswalk, Cut List and Term Map into `FINAL-coverage.md` outside the article and the adviser’s review. At A3b arrange a separate fresh-context `sci-edit` review pass before the human read; by default the writer applies genuine fixes and verifies zero silent drift with `sci-edit`'s `diff_invariants.py` (or, in a shorter 1-bounce run, freezes after A3a so the adviser incorporates supported fixes directly into the Scrivmark base copy). The adviser then freezes the return, checks it against primary evidence, incorporates any remaining evidence or display-assembly fixes, and logs them in `adviser-review.md`. Pass `FINAL-coverage.md` (not the adviser’s review) into Stage A4 for fidelity checks, and avoid polishing a structurally broken draft with `sci-edit` before Track A.
+- **Drafting and editorial review.** Keep `sci-draft` optional (Light mode) in A2 and skip `sci-edit` on intermediate drafts. At A3a the primary writer uses `sci-draft` (Full mode) and `sci-draft`'s `draft_check.py`, routing the Headline Crosswalk, Cut List and Term Map into `FINAL-coverage.md` outside the article and the adviser’s review. At A3b arrange a separate fresh-context `sci-edit` review pass. By default the writer applies genuine fixes and verifies zero silent drift with `sci-edit`'s `diff_invariants.py` (or, in a shorter 1-bounce run, freezes after A3a so the adviser incorporates supported fixes directly into the A3c starting text). The adviser then freezes the return, checks it against primary evidence, incorporates any remaining evidence or display-assembly fixes, and logs them in `adviser-review.md`. Pass `FINAL-coverage.md` (not the adviser’s review) into Stage A4 for fidelity checks, and avoid polishing a structurally broken draft with `sci-edit` before Track A.
+- **Independent copy-edit.** Run [A3c](#track-a-copy-edit) on the checked reading copy. Ask the lead scientist to select the editor models before launch, even if the drafting team used the same apps.
 - **Human line edit.** Prepare the [two Track A artefacts](../workflows/A-manuscript-rescue.md#lead-author-review) using the checklist below. The lead scientist edits the clean Scrivmark copy and can consult the separate adviser’s review at any time.
-- **Build and `living-paper` trio (`makedoc` + `living-paper`):** When transitioning from Track B or C to a paper, accrete the structured evidence backbone (`estimands.md`, `claims.csv` `provisional → supported`, verified `refs.yaml`, deterministic figure scripts) during B/C rather than rolling manuscript prose, then bootstrap `living-paper` (`init_paper.py`) and enter Track A (`A-Fresh`, standard or fast-track). Once `main.md` is fidelity-audited and bound (`[value]{.Cxx}`), sequence the trio in Stage A5: `main.md` + `figures.md` (`make -C manuscript check` / `make -C manuscript`) → scientist-aligned `supplement.md` and `for-agents.md` → fresh two-page `brief.md` (`sci-draft` Light mode / `brief-craft.md` + `draft_check.py --brief`, verified by scientists and `makedoc` for ≤ 2 A4 pages) → `CITATION.cff` and Zenodo DOI.
+- **Build and `living-paper` trio (`makedoc` + `living-paper`):** When transitioning from Track B or C to a paper, accrete the structured evidence backbone (`estimands.md`, `claims.csv` `provisional → supported`, verified `refs.yaml`, deterministic figure scripts) during B/C rather than rolling manuscript prose, then bootstrap `living-paper` (`init_paper.py`) and enter Track A (`A-Fresh`, standard or fast-track). Once `main.md` is fidelity-audited and bound (`[value]{.Cxx}`), sequence the trio in Stage A5: `main.md` + `figures.md` (`make -C manuscript check` / `make -C manuscript`) → scientist-aligned `supplement.md` and `for-agents.md` → new or reconciled two-page `brief.md` (`sci-draft` Light mode / `brief-craft.md` + `draft_check.py --brief`, verified by scientists and `makedoc` for ≤ 2 A4 pages) → `CITATION.cff` and Zenodo DOI.
 
 Do not average incompatible scientific claims or patchwork-stitch favourite paragraphs across drafts (which recreates accretive prose). Pick one coherent structural spine, compose fresh in one voice, apply evidence-backed fidelity fixes, and move to collaborator review or release.
 
-### Track A author review
+### Track A copy-edit
 
-**Assemble the review copy before starting Scrivmark.** Keep the frozen A3b return intact. Work on a tracked branch in a dedicated review workspace. Record the writer’s version and the adviser’s incorporated edits separately. Recheck material changes against the evidence, including numbers, units, qualifiers, citations and attribution.
+**Assemble the review copy before starting Scrivmark.** Preserve the frozen writer return, including when the adviser applied the A3b fixes. Work on a tracked branch in a dedicated review workspace. Record the writer’s version and the adviser’s incorporated edits separately. Recheck material changes against the evidence, including numbers, units, qualifiers, citations and attribution.
 
 - Use the first substantive discussion of each display to place its complete block inline. Keep caption text, identifiers, sizing and working links to the verified graphics. Check paths relative to the assembled file. Keep tables inline too.
 - Scrivmark reads files in the configured order. Listing a captions file after the main text can leave all the figures under a trailing References heading. Project build placeholders such as `<div id="figures"></div>` do not place them for you. Omit spent placeholders and exclude any already incorporated caption file from the review file list.
@@ -168,6 +169,36 @@ For example, track the assembled Markdown, figures and reference data, run `scri
 files = ["text/article.md"]
 bibliography = ["references/refs.yaml"]
 ```
+
+**Pin the inputs before copying.** Compare the assembled article and captions with the frozen writer files and the agreed A3b changes. Check the actual displays and references. Record the source version, assembly commit, title, editable paths and SHA-256 of each assembled text in `STATE.md`. Compute these from the checked reading copy, never from an editor’s folder. A title, filename or recent timestamp cannot identify the paper.
+
+1. Set `$assembly` to the dedicated review repository and `$work` to the project’s private work folder. List the assembled article, any current in-scope public brief, linked assets, bibliography, optional read-only agent paper and `scrivmark.toml` in `$work/a3c-files.txt`, one relative file path per line. Only the article and any editable brief, in that order, belong in `manuscript.files`. Exclude project briefs, evidence, prior versions, coverage notes and reviews.
+2. In `$assembly`, generate `INPUT.sha256` with `shasum -a 256` over the listed files. Add `INPUT.sha256` to the manifest. In `$work/A3c-INPUT.md` name each role, audience, venue and limits. From the framework root use the [clone builder](../scripts/build-isolated-clones.sh) with a new project suffix.
+
+```sh
+scripts/build-isolated-clones.sh --workflow A --project "${slug}-a3c" \
+  --source-repo "$assembly" --manifest "$work/a3c-files.txt" \
+  --input-md "$work/A3c-INPUT.md" --baseline-dir "$work/a3c-base"
+```
+
+3. Check the baseline inventory against the manifest and record its full commit in `STATE.md` as the common base. Keep each `~/{codex,claude,gemini}/<slug>-a3c` path, model, reviewer and round under `participants.<family>.rounds.A3c` in ignored `local.json`, separate from the author’s `scrivmark` entry. In each selected clone run `SCRIVMARK_AS="$reviewer" scrivmark start --statement "Independent copy-edit" --json`, then `scrivmark open "$round" --as "$reviewer" --json` with the returned ID. Use distinct reviewer names and initials. Render the [assignment](../prompts/A3c-copy-editor.md) at `output/ASSIGNMENT-A3c.md`.
+4. Before launch, check the clone against the recorded values from the adviser workspace. Repeat with `returned` in place of `open` before considering any proposal. Append the brief’s SHA-256 only if it is editable. The [check](../scripts/check-a3c.py) uses Python 3.11+ and Scrivmark with `exchange`.
+
+```sh
+uv run --offline python scripts/check-a3c.py open "$clone" "$base" "$round" "$article_sha256"
+```
+
+Give the lead scientist one launch line per selected app. Fill in the identity from the adviser’s records so the prompt works even if the wrong folder is open.
+
+> Work only in `[absolute clone path]`. Verify Scrivmark round `[round ID]` and base `[full packet commit]` before following `output/ASSIGNMENT-A3c.md`. Stop and report any mismatch. Return this round locally.
+
+On mismatch, preserve the work, stop that handover and restage from the checked text. Never substitute the source repository or transfer edits across versions by default.
+
+**Compare the returns.** Freeze each returned record, diff, threads and receipt in private project work. Inspect `scrivmark exchange --json` and the text against the common base. Record the actual models and reasons for material decisions in `STATE.md`. Apply accepted wording to the dedicated author copy, resolving overlaps in context. Keep editor branches separate. Verify the resulting changes, including the brief if supplied.
+
+### Track A author review
+
+After [A3c](#track-a-copy-edit), commit the clean copy and start a separate Scrivmark round for the lead author. Keep the inline displays and single final reference list. Include the clean brief if in scope. Retain the editor returns for inspection without loading their comments or decisions into the author’s round.
 
 **Prepare the assessment separately.** Write the [adviser’s review](../examples/track-a-manuscript-rescue/adviser-review.md) under the project’s ignored `work/` directory. Use local assets and link to evidence. Keep the assessment out of the Scrivmark file list, blind review packets and submission. From the framework root, render the standalone report with the [included stylesheet](adviser-review.css) or an equivalent local template.
 

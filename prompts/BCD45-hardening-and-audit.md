@@ -44,6 +44,8 @@ Inspect the Stage 4 diff (`output/[B4|C4|D4]-diff.patch`) and the surrounding co
 2. **Regression & drift hunt:** Check the diff for introduced bugs, silent API/contract drift, broken Cycle `N−1` compatibility, weakened tests/oracles, portability hazards, or dead scaffolding.
 3. **Clear binary verdict:** Return **`Verdict: GO`** (zero blockers; optional non-blocking follow-ups listed cleanly) OR **`Verdict: FIX-FIRST`** (enumerating only concrete, reproducible release blockers with exact `file:line` citations and minimal fixes).
 
+**Track B only.** The verdict covers the current candidate. Keep possible extensions outside the release criteria. The lead and adviser decide separately whether any further development is warranted.
+
 ### Strict boundaries & output contract
 - **Read-only:** Do not edit tracked files, install packages, run heavy sweeps, or make commits. Stay strictly inside this workspace (no peer workspaces, no `research-advisor`, no Correspondence Board).
 - Write **~500–1,200 words** directly to **`output/[B5|C5|D5]-audit.md`** starting with `Stage 4 commit audited`, `Auditor model / harness`, `Live reproducers run`, **`Verdict: GO | FIX-FIRST`**, and `Status: ready for review`. Stop after saving the file.

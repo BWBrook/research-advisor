@@ -31,6 +31,8 @@ This harness applies Rich Sutton's *Bitter Lesson* to scientific delegation—av
 - **Short exploratory spikes or routine maintenance:** use an ordinary single session directly in the target repo.
 - **Reserve the full 3-family loop** for work where independent architectural, conceptual, or adversarial red-teaming signal genuinely changes the outcome.
 
+For Track B, [decide whether another cycle is warranted](../workflows/B-project-rebase.md#is-another-cycle-warranted) at cycle close and before staging B1. Reassess after B1 before B2. Compare the gain over the current version and a smaller intervention with the cost of development and ongoing support.
+
 For Track C, [judge novelty, scientific interest and opportunity cost](../workflows/C-tabula-rasa.md#is-the-next-round-worth-it) after C1, after verifying C2 and after adjudicating C3. Keep the original question, the closest comparison and the value of a well-resolved null visible. A stop is a legitimate outcome at any stage.
 
 ## 1. Locate the project and register local paths
@@ -57,7 +59,7 @@ Record any relevant uncommitted or untracked files; never stash, reset, clean or
 
 For **Track A** (manuscript composition & rescue: **A-Rescue** or **A-Fresh**), write a neutral `INPUT.md` stating the Track A mode, allowed files, baseline commit, audience/venue/length constraints, the recommended evidence-first reading order, a short inventory of any excluded Supplement, and explicit exclusions. In **A-Fresh**, run a brief Stage A0 notes-vs-code triage first and include the final analysis/plotting scripts read-only alongside saved outputs and active decision notes so stale memos cannot mislead the writers; never preload one scientist's preferred narrative.
 
-For **Track B** (project rebase & completion), build a curated single-commit snapshot of the partially developed repository preserving active code, tests, examples and design contracts while stripping `git log`, `origin`, stale build dumps and prior agent roadmaps/handovers so scientists are not anchored to earlier tactical plans.
+For **Track B**, check the decision in `STATE.md` before preparing B1. Once authorised, curate a single-commit snapshot with active code, tests, examples, design contracts and baseline evidence. Strip `git log`, `origin`, stale build dumps and prior agent roadmaps and handovers. Give the scientists the observed need without the adviser's recommendation.
 
 For **Track C** (tabula-rasa research), start from a bare (or nearly bare) single-commit workspace containing only `INPUT.md` (the lead scientist's idea, North Star, motivation and constraints), minimal Track C isolation instructions, and optional hardlinked read-only primary data or reference PDFs under `resources/`—with zero prior code or AI ideation.
 
@@ -221,12 +223,32 @@ pandoc "$review_dir/adviser-review.md" --standalone --math-method=mathml \
 
 Update `projects/<slug>/STATE.md` at meaningful transitions only. Keep completed manuscripts and heavy research artifacts in their project workspaces, never in this adviser repository. After finishing a pilot, add a short retrospective noting what improved the science or prose, what consumed attention, and what should change in the reusable playbooks or prompts.
 
-For a Track C stop, use [the shelving procedure below](#shelving-a-track-c-project). Otherwise, once the final deliverable has landed upstream, pack the temporary workspaces into one ZIP using `scripts/archive-pilot-clones.sh`.
+Use the [Track B cycle close](#closing-a-track-b-cycle) or [Track C shelving procedure](#shelving-a-track-c-project) where applicable. For work landed upstream, the shared pilot archiver is `scripts/archive-pilot-clones.sh`.
 
 - **Pass `--base-repo <upstream-repo>` whenever the work has landed upstream** (standard for Tracks A, B, D and shipped Track C). The script fetches every workspace's `HEAD` (and any extra local branches) into one bare Git database, subtracts every Git object already present in the upstream repo's permanent refs (`origin/*` + tags, or local branches + tags if remote-free), packs only strictly unique pilot Git objects (zero working-tree copies, zero duplicated baseline/upstream assets, zero generated builds/caches), writes a one-command `RESTORE.sh`, and proves lossless restoration with `git fsck --full --strict` against an isolated base clone before writing the zip. For multi-hundred-MB or >1 GiB live pilot clones, this typically produces a ~1–5 MB lossless archive—and in subsequent cycles of an existing repo, non-regenerable baseline files are subtracted automatically because they already live upstream.
 - **Omit `--base-repo` for a self-contained pilot history.** The script deduplicates the workspaces into `git/pilots.bundle` and checks the restored commits and trees. Its default report selection covers only small, top-level files of selected types. Inspect ignored and nested evidence separately before any deletion.
 - **Keep scientist `output/` reports/scripts and adviser frozen records small and clean:** `--adviser-work` automatically skips unpacked candidate/export trees (`candidate-*`, `export/`, `baseline/`, `b3-packet/`, `c3-packet/`, `d3-packet/`) and large patches/zips while preserving Markdown reports, manifests, verification JSONs, reproducers and small logs.
-- **Delete temporary clones and prune regenerable staging trees:** Pass `--delete-sources` (which executes only after `git fsck` and `unzip -tq` pass) to remove `~/{codex,claude,gemini,writer}/<slug>`, and delete regenerable unpacked staging folders inside `projects/<slug>/work/` (`baseline/`, `b3-packet/`, `c3-packet/`, `d3-packet/`, `frozen-*/candidate-*`, `frozen-*/export/`, `frozen-*/*.patch`) so only the clean upstream repo, the minimal `.zip` archive, and small frozen Markdown/log records remain.
+- **Deletion is separate for Track B and shelved Track C.** The general `--delete-sources` option removes the supplied directories after the script's Git and ZIP checks. Those checks cannot detect omitted evidence or prove scientific replay. Do not use the option on either of these paths.
+
+### Closing a Track B cycle
+
+Close the **cycle**, including a B1 that ends without B2. Keep the upstream repository, published releases, DOIs, claims, regression fixtures and shared data available. Incubation and conclusion grant no authority to archive a GitHub repository, retire support or remove the maintained checkout.
+
+1. **Record the baseline and decision.** In `STATE.md`, identify the actual release tag or last verified commit, protected contracts, evidence, limitations and [development decision](../workflows/B-project-rebase.md#is-another-cycle-warranted). If no pilot workspaces exist, retain the decision and any unique records without creating a pilot ZIP.
+2. **Inventory temporary copies.** Confirm jobs have finished. Check ownership, paths, branches, stashes, worktrees, uncommitted changes, untracked and ignored files, including separate review, integration and audit workspaces. Compare commits, trees and output hashes with frozen submissions. Keep verified copies of any unique evidence the archive filters omit, such as nested reports, outside the cleanup set. Exclude regenerable staging, credentials and restricted material from the ZIP.
+3. **Pack without deleting.** Review the histories, top-level outputs and configured remote URL before packaging. Use absolute paths, a new private destination outside the cleanup set and one `--workspace` per actual pilot. Include `--base-repo` only when those upstream objects will remain available. Without a durable base, omit that option for a self-contained pilot bundle.
+
+   ```bash
+   umask 077
+   bash scripts/archive-pilot-clones.sh --project "$slug-$cycle" \
+     --output "$archive" --base-repo "$upstream" \
+     --workspace "codex=$codex_dir" --workspace "claude=$claude_dir" \
+     --workspace "gemini=$gemini_dir"
+   shasum -a 256 "$archive"
+   ```
+
+4. **Test the saved archive.** Extract it into fresh space. From the extracted root run `bash RESTORE.sh "$verified_base" "$new_bare_dir"` against an independent checkout of the durable upstream, or `bash RESTORE.sh "$new_bare_dir"` for a self-contained bundle. Compare restored commit and tree IDs, reports and retained evidence with the inventory. Replay decisive checks from recovered material and declared prerequisites. For B1 alone compare the question, assignments and reports by hash. A mismatch, missing dependency or failed replay blocks deletion.
+5. **Clean up within authority.** Recheck the ZIP digest and live inventories. Remove only unchanged, verified, authorised temporary clones and regenerable staging. Leave anything shared, changed or unaccounted for in place. Record the archive location, SHA-256, required base, recovery result, removals and exceptions in `STATE.md`. Verify the maintained release remains accessible. Do not prepare the next workspaces as part of cleanup.
 
 ### Shelving a Track C project
 
@@ -275,11 +297,9 @@ Scientific tools, open-source games and larger research programmes can advance t
 - **Cycle 1 (Foundation / Rebase or Greenfield) vs. Cycle N (`N ≥ 2`, Additive Tranche):**
   - *Cycle 1* keeps architecture open (backwards compatibility off by default) to establish the core spine, data/engine contracts, and verification oracles.
   - *Cycle N* builds **strictly additively** on top of the locked Cycle-1 foundation unless the lead scientist explicitly authorises a breaking major-version cycle. Public APIs, serialized formats, replay/save bundles, cartridge contracts, and prior-phase verified baseline claims are protected invariants — Stage 1 designs the new tranche *inside* those locked contracts rather than proposing another rewrite.
-  - **Track C → Track B transition:** Only Cycle 1 of a fresh investigation is tabula rasa (Track C). Once Phase 1 is stamped with code, outputs, and `claims.csv`, Phase 2+ continues as a **Track B Additive Cycle** on that stamped baseline (reserving a fresh Track C only for an orthogonal tabula-rasa sub-question).
+  - **Track C → Track B transition.** An approved extension of a stamped Track C foundation follows Track B. Use the [same investment decision](../workflows/B-project-rebase.md#is-another-cycle-warranted) before preparing B1. A genuinely independent bare-slate question can start a fresh Track C.
 - **Programme layout & durable roadmap:** For multi-cycle work, keep top-level `projects/<slug>/STATE.md` as the programme index, add an optional `projects/<slug>/roadmap.md` capturing planned tranches and a *"permanently out of scope"* fence, nest cycle records cleanly (`projects/<slug>/v1.1/{STATE,brief,charter}.md` or `charter-cycleN.md`), and use cycle-qualified workspace slugs (`~/{codex,claude,gemini}/<slug>-<cycle>`).
-- **Stamp & Reset between cycles (never reuse stale clones):**
-  1. Land Cycle `N` cleanly upstream (PR, green CI, annotated tag, optional Zenodo DOI, updated `claims.csv` evidence ledger).
-  2. Export **cross-version compatibility / regression fixtures** from Cycle `N` (e.g., frozen replay bundles, save-file/cartridge fixtures, or locked Phase-1 result tables) and stage them read-only into Cycle `N+1`'s baseline so non-regression is verified mechanically.
-  3. Archive and delete Cycle `N`'s temporary clones via `scripts/archive-pilot-clones.sh --base-repo <upstream-repo> --delete-sources` (reusing persistent `~/shared/<slug>` read-only resources across cycles without re-copying them), then build a fresh single-commit baseline from the stamped Cycle `N` tag for Cycle `N+1`.
+- **Stamp and close.** Confirm the landed release, green CI, tag, optional DOI and applicable evidence ledger. Export compatibility and regression fixtures such as replay bundles, save files or locked result tables. Follow [§7](#7-keep-the-process-light-and-archive-clean-when-done) to retire temporary workspaces.
+- **Track B decision.** Conclude successfully, maintain, incubate or commission a full cycle. [Incubation](../workflows/B-project-rebase.md#incubation-in-practice) records a missing observation, its likely source and what it would change. New evidence prompts reassessment. Neither time elapsed nor a roadmap entry starts work. Distillation and a commissioned Track A handoff are separate decisions. Use the [Track C](../workflows/C-tabula-rasa.md#cycle-1-exit) and [Track D](../workflows/D-game-dev.md) playbooks for their respective exits.
+- **Reset only when proceeding.** For an authorised next cycle, verify the chosen tag and any intervening fixes, build fresh single-commit clones and stage the protected fixtures read-only. Reuse persistent `~/shared/<slug>` resources. Never carry old pilot workspaces forward.
 - **Lightweight inter-cycle tier:** Not every version bump needs a full 3-scientist cycle. Maintenance patches, UX/presentation polish, or focused art drops between major cycles can run as a **1-builder + 1-auditor** (or in-house + single-critic challenge) pass while still logging provenance in `STATE.md`.
-- **Cycle-boundary decision gate:** At every stamp, decide explicitly among four exits before staging Cycle `N+1`: **(1) ship/pause here**, **(2) run optional distillation** ([prompts/distillation.md](../prompts/distillation.md)) before multi-cycle complexity compounds, **(3) trigger Track A (`A-Fresh`)** from the accreted evidence backbone, or **(4) lock the next Cycle Charter** (declaring *additive minor* vs. *intentional breaking major*).

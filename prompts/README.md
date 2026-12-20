@@ -10,7 +10,7 @@ Only the opening assignments are kept as templates. The workflow is adaptive: re
 | [A3-primary-writer.md](A3-primary-writer.md) | Fresh primary writer (`~/writer/<slug>`) | A3a drafting and A3b editorial revision before freezing the text for A3c. |
 | [A3c-copy-editor.md](A3c-copy-editor.md) | Fresh readers chosen by the lead scientist | Independent tracked copy-edits of the [same checked article](../docs/operating-notes.md#track-a-copy-edit) and any in-scope brief before the [clean author handover](../workflows/A-manuscript-rescue.md#lead-author-review). |
 | [A4-fidelity-audit.md](A4-fidelity-audit.md) | Three independent scientists | Track A Stage 4, read-only scientific accuracy, numerical, estimand, caption, and Cut List audit (no style pass). |
-| [B1-project-rebase.md](B1-project-rebase.md) | Each of the three independent scientists | Track B Stage 1 (Cycle 1 rebase or Cycle N additive tranche), after curating remote-free single-commit clones. |
+| [B1-project-rebase.md](B1-project-rebase.md) | Each of the three independent scientists | Only after the [Track B decision](../workflows/B-project-rebase.md#is-another-cycle-warranted) authorises B1. Challenge the proposed rebase or extension before committing to B2. |
 | [C1-tabula-rasa-conception.md](C1-tabula-rasa-conception.md) | Each of the three independent scientists | Track C Stage 1. Compare formulations with the strongest prior work and recommend whether the gain merits C2. |
 | [BC2-execution.md](BC2-execution.md) | Each of the three independent scientists | Track B or C Stage 2, after agreeing the compact charter (`output/CHARTER.md`) and plain-English gut-check. |
 | [BC3-cross-critique.md](BC3-cross-critique.md) | Three **fresh** scientist sessions | Track B or C Stage 3, read-only adversarial audit over frozen `output/[b3|c3]-packet/` and adviser-verified metrics. |
@@ -19,6 +19,8 @@ Only the opening assignments are kept as templates. The workflow is adaptive: re
 | [D3-playtest-and-audit.md](D3-playtest-and-audit.md) | Three **fresh** developer sessions | Track D Stage 3, read-only blind exploratory playtest + adversarial code/contract audit over frozen `output/d3-packet/`. |
 | [BCD45-hardening-and-audit.md](BCD45-hardening-and-audit.md) | Stage 4 builder; then fresh Stage 5 auditor | Tracks B, C & D convergence: single-builder hardening/harvest sprint (Part 1) + read-only `GO / FIX-FIRST` diff audit (Part 2). |
 | [distillation.md](distillation.md) | One builder + short legibility audit (or parallel trio for Track C theory/models) | Optional post-validation distillation pass on Tracks B, C or D against a locked verified oracle (`docs/operating-notes.md` §0). |
+
+In Track B, record the development decision at cycle close and before B1. Reassess it after B1. Only a full cycle proceeds to a B2 charter. An [incubating project](../workflows/B-project-rebase.md#incubation-in-practice) awaits specified evidence without staging new assignments.
 
 In Track C, the adviser records a [decision on further investment](../workflows/C-tabula-rasa.md#is-the-next-round-worth-it) after C1, verified C2 and C3. A stop goes directly to [shelving](../docs/operating-notes.md#shelving-a-track-c-project). Keep the adviser’s decision and any competing recommendations out of the next independent assignment.
 

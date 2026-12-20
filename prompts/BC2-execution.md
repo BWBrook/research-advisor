@@ -24,6 +24,8 @@ Execute **Stage 2** of `output/CHARTER.md` autonomously inside this isolated wor
 3. **Build, verify and pass all hard gates:** Satisfy all correctness oracles, package/build checks and scaling/memory gates cleanly (measuring full parent + worker process-tree memory, not parent-only RSS).
 4. **Commit and report:** Commit cleanly on local `main`, save compact evidence under `output/`, and write `output/[B2|C2]-report.md` linking every quantitative claim to its reproducing script and output path.
 
+**Track B only.** Report what the change bought the intended user or scientific investigation compared with the unmodified baseline and the charter's smaller alternative. Show whether the minimum worthwhile improvement was met. State the evidence, any untested comparison and the added maintenance or compatibility burden. Keep future possibilities separate from this cycle's commitments.
+
 **Track C only.** Compare your result with the charter's closest alternative and minimum worthwhile advance. State what changed for the intended audience, what a null can or cannot resolve, and the strongest reason to stop. Identify a specific question for C3 if independent review could change the decision. Keep the original criterion visible even if another result looks more promising.
 
 ## Runtime environment and compute routing

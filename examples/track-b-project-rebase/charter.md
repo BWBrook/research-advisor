@@ -5,6 +5,7 @@ Adopted: YYYY-MM-DD. Specifies outcomes, hard invariants, and falsifiable gates 
 ## 1. Objective & Unified-Engine Invariant
 
 - **Goal:** Rebase `example-sim-package` into a clean, portable, fast simulation package passing strict numerical oracles and cross-platform package checks.
+- **Minimum worthwhile gain.** Make the field team's 1,000-replicate run feasible within the time and memory limits below. Compare the original engine, its documented batching option and the revised engine on the same model, seeds, precision and host. If batching already meets the need with all guarantees intact, reconsider the rebase.
 - **Single-unified-engine invariant:** Optimise the composable general engine itself; do **not** hit benchmark gates by bolting on a separate fixed-schema compiled sidecar that bypasses user-defined processes.
 
 ## 2. Hard Verification Oracles & Resource Gates

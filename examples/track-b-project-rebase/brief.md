@@ -9,6 +9,8 @@
 
 A partially built statistical simulation package (`~4,500` LOC, 40 exports, heavy third-party dependencies, slow nested loops, and ~10 MB of stale benchmark dumps plus superseded agent roadmaps) stalled before reaching a clean, publishable release.
 
+The modelling team needs to run 1,000 replicates on a field laptop within a minute while retaining user-defined processes and deterministic replay. The existing implementation exceeds that budget. Can a change to the way users batch the runs suffice? Assess that option alongside a rebase. Further optimisation for larger studies depends on evidence from those studies.
+
 ## North Star and scope
 
 - **Tool-first (not paper-shaped):** Deliver a fast, well-tested, CRAN/PyPI-ready open-source simulation library that domain scientists and AI agents can rely on directly. Defer any software paper until the package is verified and released.

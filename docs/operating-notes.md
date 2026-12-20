@@ -31,6 +31,8 @@ This harness applies Rich Sutton's *Bitter Lesson* to scientific delegation—av
 - **Short exploratory spikes or routine maintenance:** use an ordinary single session directly in the target repo.
 - **Reserve the full 3-family loop** for work where independent architectural, conceptual, or adversarial red-teaming signal genuinely changes the outcome.
 
+For Track C, [judge novelty, scientific interest and opportunity cost](../workflows/C-tabula-rasa.md#is-the-next-round-worth-it) after C1, after verifying C2 and after adjudicating C3. Keep the original question, the closest comparison and the value of a well-resolved null visible. A stop is a legitimate outcome at any stage.
+
 ## 1. Locate the project and register local paths
 
 Inspect the local filesystem through your normal tools—start from a path the user supplies or neighbouring project directories. Never ask the user to paste reports or file trees that you can read directly.
@@ -219,15 +221,56 @@ pandoc "$review_dir/adviser-review.md" --standalone --math-method=mathml \
 
 Update `projects/<slug>/STATE.md` at meaningful transitions only. Keep completed manuscripts and heavy research artifacts in their project workspaces, never in this adviser repository. After finishing a pilot, add a short retrospective noting what improved the science or prose, what consumed attention, and what should change in the reusable playbooks or prompts.
 
-**Post-pilot workspace archive & cleanup:** Running three isolated clones (plus optional integration, audit or writer workspaces) is inherently messy—in a good way while the work is active, and pure clutter once the result lands on its upstream repository. Once the final deliverable is merged, tagged or archived upstream, pack the temporary workspaces into **one minimal, lossless `.zip` archive** using `scripts/archive-pilot-clones.sh`:
+For a Track C stop, use [the shelving procedure below](#shelving-a-track-c-project). Otherwise, once the final deliverable has landed upstream, pack the temporary workspaces into one ZIP using `scripts/archive-pilot-clones.sh`.
+
 - **Pass `--base-repo <upstream-repo>` whenever the work has landed upstream** (standard for Tracks A, B, D and shipped Track C). The script fetches every workspace's `HEAD` (and any extra local branches) into one bare Git database, subtracts every Git object already present in the upstream repo's permanent refs (`origin/*` + tags, or local branches + tags if remote-free), packs only strictly unique pilot Git objects (zero working-tree copies, zero duplicated baseline/upstream assets, zero generated builds/caches), writes a one-command `RESTORE.sh`, and proves lossless restoration with `git fsck --full --strict` against an isolated base clone before writing the zip. For multi-hundred-MB or >1 GiB live pilot clones, this typically produces a ~1–5 MB lossless archive—and in subsequent cycles of an existing repo, non-regenerable baseline files are subtracted automatically because they already live upstream.
-- **Omit `--base-repo` only when no upstream repository exists** (e.g., a Track C null/stop decision). The script still deduplicates all workspaces into a single aggressively packed, self-contained `git/pilots.bundle` (no checked-out working trees) and verifies it with `git bundle verify` + `git fsck --full --strict`.
+- **Omit `--base-repo` for a self-contained pilot history.** The script deduplicates the workspaces into `git/pilots.bundle` and checks the restored commits and trees. Its default report selection covers only small, top-level files of selected types. Inspect ignored and nested evidence separately before any deletion.
 - **Keep scientist `output/` reports/scripts and adviser frozen records small and clean:** `--adviser-work` automatically skips unpacked candidate/export trees (`candidate-*`, `export/`, `baseline/`, `b3-packet/`, `c3-packet/`, `d3-packet/`) and large patches/zips while preserving Markdown reports, manifests, verification JSONs, reproducers and small logs.
 - **Delete temporary clones and prune regenerable staging trees:** Pass `--delete-sources` (which executes only after `git fsck` and `unzip -tq` pass) to remove `~/{codex,claude,gemini,writer}/<slug>`, and delete regenerable unpacked staging folders inside `projects/<slug>/work/` (`baseline/`, `b3-packet/`, `c3-packet/`, `d3-packet/`, `frozen-*/candidate-*`, `frozen-*/export/`, `frozen-*/*.patch`) so only the clean upstream repo, the minimal `.zip` archive, and small frozen Markdown/log records remain.
 
+### Shelving a Track C project
+
+This is the [stop exit](../workflows/C-tabula-rasa.md#stop-and-shelve). The adviser does the close-out. A recommendation, a pause or a null result alone does not authorise deletion. Carry forward the lead's actual decision and any authority already given for cleanup and remote changes. Leave unapproved actions pending.
+
+1. **Freeze and inventory.** Confirm jobs have finished. Locate the adviser folder, dedicated science repository and every pilot, including separate review clones. Check ownership, `git status --short --ignored`, branches, stashes, worktrees, remotes and nested evidence. Compare files and IDs with frozen receipts. Resolve discrepancies without discarding unique work.
+
+2. **Select a minimum viable record.** Under ignored `work/`, prepare a new private `selected/` directory.
+
+   - Write `DECISION.md` with the question, stage, evidence for and against, decision authority, reason to stop and reopening condition. Put the inventory, prerequisites, omissions and restore and replay commands in `README.md`.
+   - Add only this project's adviser records, charter if reached, ledger with its actual claim status, decisive proofs or outputs, checks and references. Include unique review packet edits, manifests and reconstruction instructions. For C1 the question, reports, closest evidence and judgement may suffice.
+   - Account for ignored files, submodules and Git LFS payloads separately. Use stable identifiers and hashes for external inputs. Keep restricted data in approved storage. Exclude session transcripts, credentials, downloaded papers, caches and redundant working trees.
+
+3. **Package privately.** Review every supplied history and `output/` first. [`shelve-track-c.py`](../scripts/shelve-track-c.py) takes the staged records, optional dedicated source history and explicitly named pilot histories and outputs. It includes nested output files, skipping the generated top-level `output/c3-packet/`. It omits other ignored files, `resources/` and the rest of `projects/`. Stage any missing evidence yourself. Never pass `--base-repo` or `--delete-sources` on this path.
+
+   From the framework root, set `slug` to the project name. Omit absent repositories and add a separate `--workspace` for each additional checkout (e.g. `codex-c3`). Use Python 3.11+, Git, Bash, zip and unzip.
+
+   ```bash
+   uv run scripts/shelve-track-c.py --project "$slug" \
+     --records "projects/$slug/work/selected" \
+     --source-repo "$HOME/papers/$slug" \
+     --workspace "codex=$HOME/codex/$slug" \
+     --workspace "claude=$HOME/claude/$slug" \
+     --workspace "gemini=$HOME/gemini/$slug"
+   ```
+
+   The helper writes `~/archive/shelved_ideas/<slug>-YYYY-MM-DD.zip` with owner-only permissions, refuses overwrite and prints its SHA-256. Use `--output` for another new private ZIP outside all working folders. It checks file contents, restores the available Git bundles and verifies commit and tree identities. It never deletes originals, changes remotes or executes supplied project code.
+
+4. **Prove recovery from the saved ZIP.** Check the outer digest and extract to a fresh directory away from the originals. At the extracted root, run `shasum -a 256 -c SHA256SUMS`. Compare `ORIGINS.json` and the evidence with the frozen inventory.
+
+   - Where present, restore the source with `git clone git/science.bundle ../science` (or `git clone --mirror git/science.bundle ../science.git` for all refs) and the pilots with `bash RESTORE.sh ../pilots.git`. Use new destinations. Pair each `refs/pilots/<label>` checkout with `reports/<label>/` under its `output/`.
+   - Run the documented decisive checks offline using only recovered material and declared prerequisites. Compare results with frozen outputs. For a pre-execution stop, check the inputs, assignments, reports and decision by hash. **Missing evidence or a failed replay blocks removal.**
+
+5. **Resolve the remote separately.** Check the science repo's remotes and confirm the owner, exact repository, live refs and archive status on the host. Distinguish local commits from pushed work. For local-only work create no remote and push nothing. If ownership or access is unclear, retain the checkout and record the uncertainty.
+
+   On GitHub check `gh repo view OWNER/REPO --json nameWithOwner,url,isArchived`. Only for a confirmed, dedicated project repository with authority to archive, use `gh repo archive OWNER/REPO` and verify `isArchived`. Never archive a shared repository, another owner's fork, the framework or the project-state hub.
+
+6. **Clean up only verified, authorised paths.** Recheck the ZIP digest and live file inventories immediately before removal. Retain anything changed, shared or unaccounted for. Remove the named pilot clones, disposable staging, caches and obsolete machine paths. Remove a dedicated science checkout only when explicitly in scope and independently recoverable. Leave shared resources, unrelated work and Git history intact.
+
+   Keep a short `brief.md` and [`STATE.md`](../examples/track-c-tabula-rasa/shelved.md) with the decision, lesson, reopening condition, private archive locator, size, SHA-256, tested commands and outcomes, remote status, removals and exceptions. Check the final inventory. Report incomplete cleanup plainly.
+
 ## 8. Multi-cycle phased programmes (Tracks B, C & D)
 
-Most scientific tools, open-source games, and larger research programmes advance through **versioned, stamped cycles** (`v1.0 → v1.1 → v1.2`, or Phase 1 → Phase 2 → Phase 3) rather than a single one-shot run. Treat multi-cycle progression as the default expectation for Tracks B, C, and D:
+Scientific tools, open-source games and larger research programmes can advance through **versioned, stamped cycles** (`v1.0 → v1.1 → v1.2`, or Phase 1 → Phase 2 → Phase 3). For Track C this applies only after a decision to extend a verified foundation. A shelved idea needs no stamp.
 
 - **Cycle 1 (Foundation / Rebase or Greenfield) vs. Cycle N (`N ≥ 2`, Additive Tranche):**
   - *Cycle 1* keeps architecture open (backwards compatibility off by default) to establish the core spine, data/engine contracts, and verification oracles.

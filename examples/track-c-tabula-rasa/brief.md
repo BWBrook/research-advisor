@@ -12,5 +12,5 @@ Test whether commonly used rolling-window early-warning indicators reliably sepa
 ## Scope and constraints
 
 - **Not paper-shaped yet:** Produce a falsifiable, reproducible simulation-and-benchmark investigation first; commission a manuscript only if adjudicated evidence warrants one.
-- **Honest null / stop outcome explicitly welcomed:** Showing that standard indicators cannot separate drift from tipping under realistic sampling noise—or that an existing published method already resolves the question—is a complete, valid result.
+- **Why spend time here?** A field team has to choose whether a warning should trigger an expensive survey. If correcting for effort removes both the false alarms and the useful warning, that negative result could save a wasted visit. If existing work already resolves that choice under the same sampling conditions, stop.
 - **Tabula-rasa isolation:** All three scientists start from an identical bare workspace built with `scripts/build-isolated-clones.sh --workflow C --resources-dir ~/shared/example-regime-shift`.

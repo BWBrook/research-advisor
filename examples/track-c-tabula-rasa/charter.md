@@ -6,6 +6,7 @@ Adopted: YYYY-MM-DD (after C1 synthesis and 1-minute plain-English gut-check). S
 
 - **Question:** Under realistic observation-effort drift and irregular gaps, what false-positive rate and lead-time power do standard autocorrelation/variance early-warning metrics exhibit compared with effort-corrected baselines?
 - **Product shape:** Reproducible simulation + empirical benchmark repository with pre-registered protocol, synthetic ground-truth oracles, and machine-readable result tables (no journal prose until after C3/C4).
+- **What would change?** In this fictional example the closest benchmark (control A, table 2) holds observation intervals constant. The monitoring team faces both uneven intervals and changing effort. Test whether adjusting for effort changes the decision to send a field crew, compared with the existing rule at the same warning horizon. A smaller error with no change in the decision has little value here.
 
 ## 2. Pre-Registration & Independent Oracles
 
@@ -21,3 +22,5 @@ Adopted: YYYY-MM-DD (after C1 synthesis and 1-minute plain-English gut-check). S
 
 - If simple effort-standardised differencing eliminates false alarms across all tested drift regimes, conclude and document the minimal correction cleanly rather than inventing complex machinery.
 - If no tested indicator achieves useful power at realistic ecological sample sizes (`n < 60`), report that negative bound explicitly as the primary result.
+- Define useful power, acceptable false alarms and uncertainty bounds with the monitoring team before running the benchmark. If the bounds cannot discriminate the options, report the comparison as inconclusive.
+- Stop further development if an existing result covers the same regimes or the difference cannot affect the survey rule and provides no independent theoretical insight.

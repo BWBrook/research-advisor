@@ -11,7 +11,7 @@
 
 ## North Star and adjudication goal
 
-`[Insert concise statement of the lead scientist's standing North Star—e.g. tool-first litmus test or core scientific question—and, if preliminary adviser evaluation identified a leading backbone candidate, state it openly while instructing reviewers not to defer to it.]`
+`[Insert the lead scientist's question and decision criteria. For B, a preliminary backbone choice may be challenged explicitly. For C, include the charter, actual comparator evidence and any adviser contribution under test in the frozen packet. Withhold adviser preferences and earlier verdicts.]`
 
 ## Assignment (fresh-session, read-only adversarial audit)
 
@@ -20,6 +20,8 @@ Inspect `VERIFIED-METRICS.md` and read the actual code, tests, analyses and repo
 1. **Adversarial audit of the leading candidate (or all three builds):** Hunt for real bugs, mathematical/statistical errors, data leakage, contract loopholes, portability/packaging traps, scaling/memory cliffs and usability friction for real domain users (and their AI agents). Challenge any preliminary backbone choice directly if concrete code or scientific evidence supports another candidate (or shows all three share a flaw).
 2. **Targeted harvest (and explicit exclusions):** Identify the highest-value, low-bloat fixes, tests, algorithms or methodological checks from peer builds worth importing—and state explicitly what should **not** be imported to prevent complexity creep or dual-engine sprawl.
 3. **Reconcile material discrepancies:** Trace concrete causes (citing exact code, equations or parameters) behind any substantive scientific or numerical disagreements across the three Stage 2 reports, plus any silent weakness affecting a reported claim.
+
+**Track C only.** Apply the same scrutiny to adviser contributions. Give separate judgements on validity, novelty and scientific interest. Try to recover the strongest claim from the closest supplied prior result under matched assumptions. Cite the exact evidence or state what the packet cannot settle. Even granting correctness and priority, whose understanding, prediction or practice would change? Assess a well-supported null on the same terms. Recommend proceeding, making one bounded check or stopping. Give the strongest contrary case and what would change your call. Stay within the read-only packet and existing word limit.
 
 ## Strict boundaries (read-only, fast round)
 

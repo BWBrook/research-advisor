@@ -24,6 +24,8 @@ Execute **Stage 2** of `output/CHARTER.md` autonomously inside this isolated wor
 3. **Build, verify and pass all hard gates:** Satisfy all correctness oracles, package/build checks and scaling/memory gates cleanly (measuring full parent + worker process-tree memory, not parent-only RSS).
 4. **Commit and report:** Commit cleanly on local `main`, save compact evidence under `output/`, and write `output/[B2|C2]-report.md` linking every quantitative claim to its reproducing script and output path.
 
+**Track C only.** Compare your result with the charter's closest alternative and minimum worthwhile advance. State what changed for the intended audience, what a null can or cannot resolve, and the strongest reason to stop. Identify a specific question for C3 if independent review could change the decision. Keep the original criterion visible even if another result looks more promising.
+
 ## Runtime environment and compute routing
 
 - **Local host (verified by adviser):** `[OS, cores, RAM cap, R/Python version, pre-installed vs. absent libraries, any renv/.venv autoloader note]`

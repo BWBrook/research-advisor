@@ -12,13 +12,15 @@ Starting from a blank slate (no prior code or AI ideation), develop this idea in
 
 Address:
 
-1. **Promising research questions & novelty:** What exact scientific question, estimand, model or methodological contribution is most worthwhile here, and why does it matter relative to existing literature or tools? (State clearly if the premise duplicates prior work or needs sharp reframing.)
-2. **2–3 distinct conceptions (and one recommendation):** Lay out genuinely distinct ways to formulate and tackle this project—not minor parameter variants—and recommend the strongest path, **or recommend against proceeding** if the premise fails basic novelty, data or feasibility checks.
+1. **Closest prior work.** What is the strongest existing answer or tool? Cite the decisive passage, result or version you actually inspected. Compare its assumptions and scope with the proposed advance. Identify what might already follow directly and any unresolved overlap. Failure to find a precedent cannot establish novelty.
+2. **Two or three distinct conceptions.** For each, assume a perfect result and uncontested priority. Who would learn something consequential, change an inference, choose a different measurement or gain a capability? Distinguish value to the original question from any separate application.
 3. **Minimum defensible contribution vs. stretch goals:** Define the smallest completed, defensible outcome worth delivering to its audience (defaulting to *not* paper-shaped—e.g., verified analysis, simulation study, benchmark or reusable tool—unless `INPUT.md` explicitly requests a manuscript), separated from optional stretch goals.
 4. **Data, methods & from-scratch verification oracles:** What primary/public data, simulation design, analytical or synthetic oracles, held-out validation splits, or falsifiable checks are required so an independent critic would trust the findings?
 5. **Failure modes & honest null/stop criteria:** What conceptual traps, confounding/identifiability issues, licensing/governance constraints, or compute bottlenecks could break the study? What would a clean null, negative or infeasible outcome look like, and would it still be worth reporting?
 
 Be explicit about what is verified from inspected inputs or primary sources, what is assumed, and what remains unknown.
+
+End with an independent recommendation. Choose the strongest formulation for C2, identify one cheap check that could settle the decision, or recommend stopping. Defend the proposed use of resources against the strongest objection. State what evidence would reverse your call. If even the best possible outcome is marginal, say so. A worthwhile question can still yield a null result.
 
 ## Preliminary checks and boundaries
 
@@ -35,4 +37,4 @@ Write the complete brief (~1,000–1,500 words) directly to **`output/C1-concept
 - `External checks:` `[none, or brief list of live sources/lookups actually run]`
 - `Status:` `ready for review` (or `blocked: <precise reason>`)
 
-Stop after saving `output/C1-conception.md` and give only a brief confirmation. The adviser and lead scientist will compare all three independent conceptions before locking the C2 charter.
+Stop after saving `output/C1-conception.md` and give only a brief confirmation. The adviser and lead scientist will compare all three independent conceptions and decide whether to commission C2.
